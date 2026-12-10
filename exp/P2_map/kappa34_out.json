@@ -1,0 +1,117 @@
+{
+ "records_both_defense": 34,
+ "records_one_pass_defense": 5,
+ "ids_one_pass_only": [
+  "P2-P210",
+  "P2-P2623",
+  "P2-P2809",
+  "P2-P2812",
+  "P2-P334"
+ ],
+ "flags": {
+  "d_fa": {
+   "n": 34,
+   "agree": 32,
+   "agree_pct": 94.1,
+   "kappa": 0.689,
+   "pass1": {
+    "N": 31,
+    "Y": 2,
+    "U": 1
+   },
+   "pass2": {
+    "U": 1,
+    "N": 30,
+    "Y": 3
+   }
+  },
+  "d_benign": {
+   "n": 34,
+   "agree": 31,
+   "agree_pct": 91.2,
+   "kappa": 0.749,
+   "pass1": {
+    "N": 28,
+    "U": 2,
+    "Y": 4
+   },
+   "pass2": {
+    "N": 26,
+    "U": 5,
+    "Y": 3
+   }
+  },
+  "d_lat": {
+   "n": 34,
+   "agree": 33,
+   "agree_pct": 97.1,
+   "kappa": 0.93,
+   "pass1": {
+    "N": 25,
+    "U": 5,
+    "Y": 4
+   },
+   "pass2": {
+    "N": 25,
+    "U": 6,
+    "Y": 3
+   }
+  },
+  "d_abst": {
+   "n": 34,
+   "agree": 34,
+   "agree_pct": 100.0,
+   "kappa": null,
+   "pass1": {
+    "N": 34
+   },
+   "pass2": {
+    "N": 34
+   }
+  },
+  "d_adapt": {
+   "n": 34,
+   "agree": 34,
+   "agree_pct": 100.0,
+   "kappa": null,
+   "pass1": {
+    "N": 34
+   },
+   "pass2": {
+    "N": 34
+   }
+  },
+  "d_real": {
+   "n": 34,
+   "agree": 27,
+   "agree_pct": 79.4,
+   "kappa": 0.445,
+   "pass1": {
+    "N": 28,
+    "Y": 3,
+    "U": 3
+   },
+   "pass2": {
+    "N": 25,
+    "Y": 7,
+    "U": 2
+   }
+  },
+  "d_code": {
+   "n": 34,
+   "agree": 34,
+   "agree_pct": 100.0,
+   "kappa": 1.0,
+   "pass1": {
+    "N": 29,
+    "Y": 4,
+    "U": 1
+   },
+   "pass2": {
+    "N": 29,
+    "Y": 4,
+    "U": 1
+   }
+  }
+ }
+}
