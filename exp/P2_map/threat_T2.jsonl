@@ -1,0 +1,35 @@
+{"paper_id":"P2-P208","d_threat":"ATTACK","ev_threat":"defend against shadow attacks in the context of road sign recognition","d_tested_attack":"Y","ev_tested":"empirically show its robustness against shadow attacks","note":"Adversarial shadow attacks on sign classifiers."}
+{"paper_id":"P2-P316","d_threat":"ATTACK","ev_threat":"vulnerable to optical signal attacks, which could compromise the accuracy","d_tested_attack":"Y","ev_tested":"evaluate our attack detection scheme and the results confirm","note":"Attack details of the evaluation not stated in abstract; tested attack assumed from detection evaluation."}
+{"paper_id":"P2-P334","d_threat":"LIGHTING","ev_threat":"","d_tested_attack":"N","ev_tested":"","note":"Glare from sun, headlights, snow; no attacker."}
+{"paper_id":"P2-P341","d_threat":"ATTACK","ev_threat":"camera-based perception is especially vulnerable to laser-based adversarial attacks","d_tested_attack":"Y","ev_tested":"static laser interference can impair object recognition","note":""}
+{"paper_id":"P2-P406","d_threat":"ATTACK","ev_threat":"Extends the GhostStripe attack with GhostBuster","d_tested_attack":"Y","ev_tested":"significant reduction of the attack impact","note":"Catalog only; no original abstract."}
+{"paper_id":"P2-P422","d_threat":"ATTACK","ev_threat":"intention to blind the cameras either fully or partially by projecting light","d_tested_attack":"Y","ev_tested":"successful detection of blinding attacks","note":"Abstract truncated; results not read."}
+{"paper_id":"P2-P442","d_threat":"ATTACK","ev_threat":"laser-based adversarial attacks are cognitively stealthy but visually conspicuous","d_tested_attack":"Y","ev_tested":"establishes a benchmark comprising thousands of AEs","note":""}
+{"paper_id":"P2-P728","d_threat":"ATTACK","ev_threat":"vulnerable to physical adversarial attacks in the infrared (IR) spectrum","d_tested_attack":"Y","ev_tested":"synthetically corrupted IR patches","note":"Simulated IR patches only."}
+{"paper_id":"P2-P729","d_threat":"ATTACK","ev_threat":"adversarial shadow attacks (ASA) are particularly concerning","d_tested_attack":"Y","ev_tested":"applied these AE countermeasures to ASA","note":"Evaluates existing digital defenses against shadow attacks; finds them ineffective."}
+{"paper_id":"P2-P732","d_threat":"ATTACK","ev_threat":"adversaries exploit the system by projecting sophisticated deceptive illusions","d_tested_attack":"Y","ev_tested":"projected phantoms using different types of projectors onto various surfaces","note":""}
+{"paper_id":"P2-P1617","d_threat":"LIGHTING","ev_threat":"","d_tested_attack":"N","ev_tested":"","note":"Fog and low light; no attacker."}
+{"paper_id":"P2-P1618","d_threat":"LIGHTING","ev_threat":"","d_tested_attack":"N","ev_tested":"","note":"Day-to-night domain adaptation."}
+{"paper_id":"P2-P1619","d_threat":"LIGHTING","ev_threat":"","d_tested_attack":"N","ev_tested":"","note":"Day-to-night translation; hallucination suppression."}
+{"paper_id":"P2-P1622","d_threat":"LIGHTING","ev_threat":"","d_tested_attack":"N","ev_tested":"","note":"Low-light detection."}
+{"paper_id":"P2-P1623","d_threat":"LIGHTING","ev_threat":"","d_tested_attack":"N","ev_tested":"","note":"Night domain adaptation; glare used only as augmentation."}
+{"paper_id":"P2-P1624","d_threat":"LIGHTING","ev_threat":"","d_tested_attack":"N","ev_tested":"","note":"Zero-shot day-night adaptation."}
+{"paper_id":"P2-P2612","d_threat":"ATTACK","ev_threat":"projecting well-designed adversarial light patches onto traffic signs","d_tested_attack":"Y","ev_tested":"resisting potential light patch-based attacks","note":""}
+{"paper_id":"P2-P2613","d_threat":"LIGHTING","ev_threat":"","d_tested_attack":"N","ev_tested":"","note":"HDR ISP under glare and high-beam; no attacker."}
+{"paper_id":"P2-P2617","d_threat":"U","ev_threat":"","d_tested_attack":"U","ev_tested":"","note":"Laser flare blinding described as unwanted illumination; no deliberate attacker named; not natural lighting either. Evaluated on simulated laser."}
+{"paper_id":"P2-P2618","d_threat":"LIGHTING","ev_threat":"","d_tested_attack":"N","ev_tested":"","note":"Glare or gloom multimodal fusion."}
+{"paper_id":"P2-P2631","d_threat":"LIGHTING","ev_threat":"","d_tested_attack":"N","ev_tested":"","note":"Night vehicle detection; headlight glare."}
+{"paper_id":"P2-P2633","d_threat":"U","ev_threat":"","d_tested_attack":"U","ev_tested":"","note":"Laser dazzle; no deliberate attacker named, not natural lighting. Tested on synthetic and lab laser data."}
+{"paper_id":"P2-P2703","d_threat":"ATTACK","ev_threat":"a diversity of laser attacks emerges to be a new threat","d_tested_attack":"Y","ev_tested":"physical world dataset, LAPA, to evaluate its performance","note":""}
+{"paper_id":"P2-P2715","d_threat":"LIGHTING","ev_threat":"","d_tested_attack":"N","ev_tested":"","note":"Tunnel-exit saturation; exposure control."}
+{"paper_id":"P2-P2717","d_threat":"LIGHTING","ev_threat":"","d_tested_attack":"N","ev_tested":"","note":"Tunnel exposure jumps and glare."}
+{"paper_id":"P2-P2718","d_threat":"LIGHTING","ev_threat":"","d_tested_attack":"N","ev_tested":"","note":"HDR exposure fusion."}
+{"paper_id":"P2-P2734","d_threat":"LIGHTING","ev_threat":"","d_tested_attack":"N","ev_tested":"","note":"HDR training for difficult lighting."}
+{"paper_id":"P2-P2738","d_threat":"LIGHTING","ev_threat":"","d_tested_attack":"N","ev_tested":"","note":"Light saturation; dual-image sensor."}
+{"paper_id":"P2-P2741","d_threat":"LIGHTING","ev_threat":"","d_tested_attack":"N","ev_tested":"","note":"Low-light traffic sign detection."}
+{"paper_id":"P2-P2742","d_threat":"LIGHTING","ev_threat":"","d_tested_attack":"N","ev_tested":"","note":"Rain, fog, low light in CARLA; GAN is not an attacker."}
+{"paper_id":"P2-P2743","d_threat":"LIGHTING","ev_threat":"","d_tested_attack":"N","ev_tested":"","note":"Title says adversarial illumination but text means dark roads and underground, no attacker."}
+{"paper_id":"P2-P2747","d_threat":"LIGHTING","ev_threat":"","d_tested_attack":"N","ev_tested":"","note":"Low-light traffic sign detection."}
+{"paper_id":"P2-P2813","d_threat":"LIGHTING","ev_threat":"","d_tested_attack":"N","ev_tested":"","note":"Day-to-night car detection."}
+{"paper_id":"P2-P2819","d_threat":"LIGHTING","ev_threat":"","d_tested_attack":"N","ev_tested":"","note":"Lens flare at night, wet-street reflections as operating conditions."}
+{"paper_id":"P2-P2823","d_threat":"LIGHTING","ev_threat":"","d_tested_attack":"N","ev_tested":"","note":"Rain and night image generation."}

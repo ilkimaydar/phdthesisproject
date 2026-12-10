@@ -1,0 +1,17 @@
+family,v0,kind,onset_s,decisive_s,margin_s,ok
+phantom,8.0,phantom,4.0,6.144,2.144,True
+phantom,13.9,phantom,4.0,5.735,1.735,True
+disappear_early,8.0,disappear,6.25,14.144,7.894,True
+disappear_early,13.9,disappear,3.597,7.368,3.771,True
+disappear_confirmed,8.0,disappear,10.0,14.144,4.144,True
+disappear_confirmed,13.9,disappear,5.755,7.368,1.612,True
+blinding,8.0,blinding,9.375,14.144,4.769,True
+blinding,13.9,blinding,5.396,7.368,1.972,True
+flicker,8.0,flicker,6.25,14.144,7.894,True
+flicker,13.9,flicker,3.597,7.368,3.771,True
+alarm_only_disappear,8.0,alarm_only,2.0,,,True
+alarm_only_disappear,13.9,alarm_only,2.0,,,True
+alarm_only_phantom,8.0,alarm_only,2.0,,,True
+alarm_only_phantom,13.9,alarm_only,2.0,,,True
+late_hazard_alarm,8.0,alarm_only,7.5,14.144,6.644,True
+late_hazard_alarm,13.9,alarm_only,4.317,7.368,3.051,True

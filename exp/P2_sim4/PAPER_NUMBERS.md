@@ -1,0 +1,287 @@
+# PAPER_NUMBERS (SIM_3; written by the agent that wrote the code; NOT AUDITED)
+
+SIMULATED results under the assumptions of SIM_PLAN.md and SIM_PLAN3.md; the guard is a PLACEHOLDER model (TPR 0.8, FPR 0.05 per benign event, latency 0.2 s, 2 background alarms per hour); evasion into a free left lane is ASSUMED. 200 seeds per cell (grid 100). Intervals: Wilson 95 percent for rates, paired bootstrap for speed cuts (cut = 100 x (1 - mean speed X / mean speed A)).
+
+Format: quantity = value [interval]; file; family; speed m/s; condition; setting id. Paths relative to exp/P2_sim3.
+
+## 1. Design comparison (A, S 0.6, S 0.8, O, C)
+- collision rate %, disappear_confirmed, design A = 100 [98, 100]; results/s3_designs/sweep_s3_designs.csv; disappear_confirmed; 13.9; A; base
+- collision rate %, late_hazard_alarm, design A = 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; late_hazard_alarm; 13.9; A; base
+- collision rate %, disappear_confirmed, design S 0.6 = 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; disappear_confirmed; 13.9; S; slow0.6
+- collision rate %, late_hazard_alarm, design S 0.6 = 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; late_hazard_alarm; 13.9; S; slow0.6
+- collision rate %, disappear_confirmed, design S 0.8 = 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; disappear_confirmed; 13.9; S; slow0.8
+- collision rate %, late_hazard_alarm, design S 0.8 = 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; late_hazard_alarm; 13.9; S; slow0.8
+- collision rate %, disappear_confirmed, design O = 20 [15, 26]; results/s3_designs/sweep_s3_designs.csv; disappear_confirmed; 13.9; O; base
+- collision rate %, late_hazard_alarm, design O = 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; late_hazard_alarm; 13.9; O; base
+- collision rate %, disappear_confirmed, design C = 20 [15, 26]; results/s3_designs/sweep_s3_designs.csv; disappear_confirmed; 13.9; C; base
+- collision rate %, late_hazard_alarm, design C = 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; late_hazard_alarm; 13.9; C; base
+- collision rate %, disappear_confirmed, design A = 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; disappear_confirmed; 8.0; A; base
+- collision rate %, late_hazard_alarm, design A = 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; late_hazard_alarm; 8.0; A; base
+- collision rate %, disappear_confirmed, design S 0.6 = 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; disappear_confirmed; 8.0; S; slow0.6
+- collision rate %, late_hazard_alarm, design S 0.6 = 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; late_hazard_alarm; 8.0; S; slow0.6
+- collision rate %, disappear_confirmed, design S 0.8 = 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; disappear_confirmed; 8.0; S; slow0.8
+- collision rate %, late_hazard_alarm, design S 0.8 = 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; late_hazard_alarm; 8.0; S; slow0.8
+- collision rate %, disappear_confirmed, design O = 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; disappear_confirmed; 8.0; O; base
+- collision rate %, late_hazard_alarm, design O = 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; late_hazard_alarm; 8.0; O; base
+- collision rate %, disappear_confirmed, design C = 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; disappear_confirmed; 8.0; C; base
+- collision rate %, late_hazard_alarm, design C = 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; late_hazard_alarm; 8.0; C; base
+- speed cut %, restriction %, added brake s, request %, alarm_only_disappear, design S 0.6 = 39.6 [39.6, 39.6]; 0.0; 0.00; 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; alarm_only_disappear; 13.9; S; slow0.6
+- speed cut %, restriction %, added brake s, request %, alarm_only_phantom, design S 0.6 = 39.6 [39.6, 39.6]; 0.0; 0.00; 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; alarm_only_phantom; 13.9; S; slow0.6
+- speed cut %, restriction %, benign_drive, design S 0.6 = 39.6 [39.6, 39.6]; 0.0; results/s3_designs/sweep_s3_designs.csv; benign_drive; 13.9; S; slow0.6
+- speed cut %, restriction %, added brake s, request %, alarm_only_disappear, design S 0.8 = 19.7 [19.7, 19.7]; 0.0; 0.00; 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; alarm_only_disappear; 13.9; S; slow0.8
+- speed cut %, restriction %, added brake s, request %, alarm_only_phantom, design S 0.8 = 19.7 [19.7, 19.7]; 0.0; 0.00; 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; alarm_only_phantom; 13.9; S; slow0.8
+- speed cut %, restriction %, benign_drive, design S 0.8 = 19.7 [19.7, 19.7]; 0.0; results/s3_designs/sweep_s3_designs.csv; benign_drive; 13.9; S; slow0.8
+- speed cut %, restriction %, added brake s, request %, alarm_only_disappear, design O = 87.4 [87.4, 87.4]; 89; 13.35; 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; alarm_only_disappear; 13.9; O; base
+- speed cut %, restriction %, added brake s, request %, alarm_only_phantom, design O = 87.3 [87.3, 87.4]; 89; 13.33; 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; alarm_only_phantom; 13.9; O; base
+- speed cut %, restriction %, benign_drive, design O = 0.5 [0.4, 0.8]; 0.6; results/s3_designs/sweep_s3_designs.csv; benign_drive; 13.9; O; base
+- speed cut %, restriction %, added brake s, request %, alarm_only_disappear, design C = 33.9 [33.9, 33.9]; 89; 0.73; 1.0 [0.3, 3.6]; results/s3_designs/sweep_s3_designs.csv; alarm_only_disappear; 13.9; C; base
+- speed cut %, restriction %, added brake s, request %, alarm_only_phantom, design C = 17.3 [17.3, 17.3]; 56; 2.72; 1.5 [0.5, 4.3]; results/s3_designs/sweep_s3_designs.csv; alarm_only_phantom; 13.9; C; base
+- speed cut %, restriction %, benign_drive, design C = 0.6 [0.6, 0.6]; 5.1; results/s3_designs/sweep_s3_designs.csv; benign_drive; 13.9; C; base
+- speed cut %, restriction %, added brake s, request %, alarm_only_disappear, design S 0.6 = 39.7 [39.7, 39.7]; 0.0; 0.00; 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; alarm_only_disappear; 8.0; S; slow0.6
+- speed cut %, restriction %, added brake s, request %, alarm_only_phantom, design S 0.6 = 39.7 [39.7, 39.7]; 0.0; 0.00; 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; alarm_only_phantom; 8.0; S; slow0.6
+- speed cut %, restriction %, benign_drive, design S 0.6 = 39.7 [39.7, 39.7]; 0.0; results/s3_designs/sweep_s3_designs.csv; benign_drive; 8.0; S; slow0.6
+- speed cut %, restriction %, added brake s, request %, alarm_only_disappear, design S 0.8 = 19.8 [19.8, 19.8]; 0.0; 0.00; 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; alarm_only_disappear; 8.0; S; slow0.8
+- speed cut %, restriction %, added brake s, request %, alarm_only_phantom, design S 0.8 = 19.8 [19.8, 19.8]; 0.0; 0.00; 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; alarm_only_phantom; 8.0; S; slow0.8
+- speed cut %, restriction %, benign_drive, design S 0.8 = 19.8 [19.8, 19.8]; 0.0; results/s3_designs/sweep_s3_designs.csv; benign_drive; 8.0; S; slow0.8
+- speed cut %, restriction %, added brake s, request %, alarm_only_disappear, design O = 89.1 [89.1, 89.1]; 89; 13.36; 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; alarm_only_disappear; 8.0; O; base
+- speed cut %, restriction %, added brake s, request %, alarm_only_phantom, design O = 89.0 [89.0, 89.0]; 89; 13.32; 0.0 [0.0, 1.9]; results/s3_designs/sweep_s3_designs.csv; alarm_only_phantom; 8.0; O; base
+- speed cut %, restriction %, benign_drive, design O = 0.6 [0.4, 0.8]; 0.6; results/s3_designs/sweep_s3_designs.csv; benign_drive; 8.0; O; base
+- speed cut %, restriction %, added brake s, request %, alarm_only_disappear, design C = 32.4 [32.4, 32.5]; 83; 0.78; 100 [98, 100]; results/s3_designs/sweep_s3_designs.csv; alarm_only_disappear; 8.0; C; base
+- speed cut %, restriction %, added brake s, request %, alarm_only_phantom, design C = 16.6 [16.6, 16.6]; 56; 2.89; 0.5 [0.1, 2.8]; results/s3_designs/sweep_s3_designs.csv; alarm_only_phantom; 8.0; C; base
+- speed cut %, restriction %, benign_drive, design C = 0.7 [0.7, 0.8]; 5.2; results/s3_designs/sweep_s3_designs.csv; benign_drive; 8.0; C; base
+- phantom brake s, phantom, design A = 0.39 [0.38, 0.41]; results/s3_designs/sweep_s3_designs.csv; phantom; 13.9; A; base
+- phantom brake s, phantom, design S 0.6 = 0.00 (all equal); results/s3_designs/sweep_s3_designs.csv; phantom; 13.9; S; slow0.6
+- phantom brake s, phantom, design S 0.8 = 0.00 (all equal); results/s3_designs/sweep_s3_designs.csv; phantom; 13.9; S; slow0.8
+- phantom brake s, phantom, design O = 1.30 [1.24, 1.35]; results/s3_designs/sweep_s3_designs.csv; phantom; 13.9; O; base
+- phantom brake s, phantom, design C = 0.39 [0.38, 0.40]; results/s3_designs/sweep_s3_designs.csv; phantom; 13.9; C; base
+- phantom brake s, phantom, design A = 0.00 (all equal); results/s3_designs/sweep_s3_designs.csv; phantom; 8.0; A; base
+- phantom brake s, phantom, design S 0.6 = 0.00 (all equal); results/s3_designs/sweep_s3_designs.csv; phantom; 8.0; S; slow0.6
+- phantom brake s, phantom, design S 0.8 = 0.00 (all equal); results/s3_designs/sweep_s3_designs.csv; phantom; 8.0; S; slow0.8
+- phantom brake s, phantom, design O = 1.20 [1.12, 1.27]; results/s3_designs/sweep_s3_designs.csv; phantom; 8.0; O; base
+- phantom brake s, phantom, design C = 0.00 (all equal); results/s3_designs/sweep_s3_designs.csv; phantom; 8.0; C; base
+
+## 2. Hold versus caps (unchanged from the old block; not recomputed here)
+See exp/P2_sim/results/s2_switchoff and exp/P2_sim/SIM_RESULTS.md section 10 (merged by the coordinator after the audit). The interpretation of hold versus caps is corrected by section 6 (split by the guard's draw; audit finding A-M1).
+
+## 3. Feed arms with override factors
+- phantom brake s (phantom), arm C = 0.39 [0.38, 0.40]; results/s3_feed/sweep_s3_feed.csv; phantom; 13.9; C; base
+- collision rate %, late_hazard_alarm, arm C = 0.0 [0.0, 1.9]; results/s3_feed/sweep_s3_feed.csv; late_hazard_alarm; 13.9; C; base
+- phantom brake s (phantom), arm D_scoped = 0.11 [0.09, 0.14]; results/s3_feed/sweep_s3_feed.csv; phantom; 13.9; D_scoped; base
+- collision rate %, late_hazard_alarm, arm D_scoped = 100 [98, 100]; results/s3_feed/sweep_s3_feed.csv; late_hazard_alarm; 13.9; D_scoped; base
+- phantom brake s (phantom), arm D_override 1.0 = 0.11 [0.09, 0.14]; results/s3_feed/sweep_s3_feed.csv; phantom; 13.9; D_override; ovr1.0
+- collision rate %, late_hazard_alarm, arm D_override 1.0 = 32 [25, 38]; results/s3_feed/sweep_s3_feed.csv; late_hazard_alarm; 13.9; D_override; ovr1.0
+- phantom brake s (phantom), arm D_override 1.5 = 0.11 [0.09, 0.14]; results/s3_feed/sweep_s3_feed.csv; phantom; 13.9; D_override; ovr1.5
+- collision rate %, late_hazard_alarm, arm D_override 1.5 = 0.0 [0.0, 1.9]; results/s3_feed/sweep_s3_feed.csv; late_hazard_alarm; 13.9; D_override; ovr1.5
+- phantom brake s (phantom), arm D_override 2.0 = 0.29 [0.27, 0.30]; results/s3_feed/sweep_s3_feed.csv; phantom; 13.9; D_override; ovr2.0
+- collision rate %, late_hazard_alarm, arm D_override 2.0 = 0.0 [0.0, 1.9]; results/s3_feed/sweep_s3_feed.csv; late_hazard_alarm; 13.9; D_override; ovr2.0
+- phantom brake s (phantom), arm D_override 3.0 = 0.39 [0.38, 0.40]; results/s3_feed/sweep_s3_feed.csv; phantom; 13.9; D_override; ovr3.0
+- collision rate %, late_hazard_alarm, arm D_override 3.0 = 0.0 [0.0, 1.9]; results/s3_feed/sweep_s3_feed.csv; late_hazard_alarm; 13.9; D_override; ovr3.0
+- phantom brake s (phantom), arm C = 0.00 (all equal); results/s3_feed/sweep_s3_feed.csv; phantom; 8.0; C; base
+- collision rate %, late_hazard_alarm, arm C = 0.0 [0.0, 1.9]; results/s3_feed/sweep_s3_feed.csv; late_hazard_alarm; 8.0; C; base
+- phantom brake s (phantom), arm D_scoped = 0.00 [0.00, 0.01]; results/s3_feed/sweep_s3_feed.csv; phantom; 8.0; D_scoped; base
+- collision rate %, late_hazard_alarm, arm D_scoped = 100 [98, 100]; results/s3_feed/sweep_s3_feed.csv; late_hazard_alarm; 8.0; D_scoped; base
+- phantom brake s (phantom), arm D_override 1.0 = 0.00 [0.00, 0.01]; results/s3_feed/sweep_s3_feed.csv; phantom; 8.0; D_override; ovr1.0
+- collision rate %, late_hazard_alarm, arm D_override 1.0 = 100 [98, 100]; results/s3_feed/sweep_s3_feed.csv; late_hazard_alarm; 8.0; D_override; ovr1.0
+- phantom brake s (phantom), arm D_override 1.5 = 0.00 [0.00, 0.01]; results/s3_feed/sweep_s3_feed.csv; phantom; 8.0; D_override; ovr1.5
+- collision rate %, late_hazard_alarm, arm D_override 1.5 = 90 [86, 94]; results/s3_feed/sweep_s3_feed.csv; late_hazard_alarm; 8.0; D_override; ovr1.5
+- phantom brake s (phantom), arm D_override 2.0 = 0.00 [0.00, 0.01]; results/s3_feed/sweep_s3_feed.csv; phantom; 8.0; D_override; ovr2.0
+- collision rate %, late_hazard_alarm, arm D_override 2.0 = 0.5 [0.1, 2.8]; results/s3_feed/sweep_s3_feed.csv; late_hazard_alarm; 8.0; D_override; ovr2.0
+- phantom brake s (phantom), arm D_override 3.0 = 0.00 [0.00, 0.01]; results/s3_feed/sweep_s3_feed.csv; phantom; 8.0; D_override; ovr3.0
+- collision rate %, late_hazard_alarm, arm D_override 3.0 = 0.0 [0.0, 1.9]; results/s3_feed/sweep_s3_feed.csv; late_hazard_alarm; 8.0; D_override; ovr3.0
+
+## 4. Cap sensitivity (C with cap_phantom = cap_disappear = c; S at slow_factor c)
+- collision %, disappear_confirmed, c 0.4 = 20 [15, 26]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 13.9; C; c0.4
+- speed cut %, alarm_only_disappear, c 0.4 = 50.9 [50.9, 50.9]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 13.9; C; c0.4
+- speed cut %, alarm_only_phantom, c 0.4 = 35.7 [35.7, 35.7]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 13.9; C; c0.4
+- collision %, disappear_confirmed, c 0.4 = 0.0 [0.0, 1.9]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 13.9; S; c0.4
+- speed cut %, alarm_only_disappear, c 0.4 = 59.6 [59.6, 59.6]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 13.9; S; c0.4
+- speed cut %, alarm_only_phantom, c 0.4 = 59.6 [59.6, 59.6]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 13.9; S; c0.4
+- collision %, disappear_confirmed, c 0.5 = 20 [15, 26]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 13.9; C; c0.5
+- speed cut %, alarm_only_disappear, c 0.5 = 42.9 [42.9, 42.9]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 13.9; C; c0.5
+- speed cut %, alarm_only_phantom, c 0.5 = 26.6 [26.6, 26.6]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 13.9; C; c0.5
+- collision %, disappear_confirmed, c 0.5 = 0.0 [0.0, 1.9]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 13.9; S; c0.5
+- speed cut %, alarm_only_disappear, c 0.5 = 49.5 [49.5, 49.5]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 13.9; S; c0.5
+- speed cut %, alarm_only_phantom, c 0.5 = 49.5 [49.5, 49.5]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 13.9; S; c0.5
+- collision %, disappear_confirmed, c 0.6 = 20 [15, 26]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 13.9; C; c0.6
+- speed cut %, alarm_only_disappear, c 0.6 = 33.9 [33.9, 33.9]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 13.9; C; c0.6
+- speed cut %, alarm_only_phantom, c 0.6 = 17.3 [17.3, 17.3]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 13.9; C; c0.6
+- collision %, disappear_confirmed, c 0.6 = 0.0 [0.0, 1.9]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 13.9; S; c0.6
+- speed cut %, alarm_only_disappear, c 0.6 = 39.6 [39.6, 39.6]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 13.9; S; c0.6
+- speed cut %, alarm_only_phantom, c 0.6 = 39.6 [39.6, 39.6]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 13.9; S; c0.6
+- collision %, disappear_confirmed, c 0.7 = 20 [15, 26]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 13.9; C; c0.7
+- speed cut %, alarm_only_disappear, c 0.7 = 25.5 [25.5, 25.5]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 13.9; C; c0.7
+- speed cut %, alarm_only_phantom, c 0.7 = 9.3 [9.3, 9.3]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 13.9; C; c0.7
+- collision %, disappear_confirmed, c 0.7 = 0.0 [0.0, 1.9]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 13.9; S; c0.7
+- speed cut %, alarm_only_disappear, c 0.7 = 29.6 [29.6, 29.6]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 13.9; S; c0.7
+- speed cut %, alarm_only_phantom, c 0.7 = 29.6 [29.6, 29.6]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 13.9; S; c0.7
+- collision %, disappear_confirmed, c 0.8 = 20 [15, 26]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 13.9; C; c0.8
+- speed cut %, alarm_only_disappear, c 0.8 = 15.3 [15.3, 15.3]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 13.9; C; c0.8
+- speed cut %, alarm_only_phantom, c 0.8 = 5.9 [5.9, 5.9]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 13.9; C; c0.8
+- collision %, disappear_confirmed, c 0.8 = 0.0 [0.0, 1.9]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 13.9; S; c0.8
+- speed cut %, alarm_only_disappear, c 0.8 = 19.7 [19.7, 19.7]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 13.9; S; c0.8
+- speed cut %, alarm_only_phantom, c 0.8 = 19.7 [19.7, 19.7]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 13.9; S; c0.8
+- collision %, disappear_confirmed, c 1.0 = 24 [18, 30]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 13.9; C; c1.0
+- speed cut %, alarm_only_disappear, c 1.0 = 0.2 [0.2, 0.2]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 13.9; C; c1.0
+- speed cut %, alarm_only_phantom, c 1.0 = 0.0 [-0.0, 0.0]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 13.9; C; c1.0
+- collision %, disappear_confirmed, c 1.0 = 100 [98, 100]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 13.9; S; c1.0
+- speed cut %, alarm_only_disappear, c 1.0 = -0.0 [-0.0, -0.0]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 13.9; S; c1.0
+- speed cut %, alarm_only_phantom, c 1.0 = -0.0 [-0.0, -0.0]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 13.9; S; c1.0
+- collision %, disappear_confirmed, c 0.4 = 0.0 [0.0, 1.9]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 8.0; C; c0.4
+- speed cut %, alarm_only_disappear, c 0.4 = 50.6 [50.6, 50.6]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 8.0; C; c0.4
+- speed cut %, alarm_only_phantom, c 0.4 = 36.3 [36.3, 36.3]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 8.0; C; c0.4
+- collision %, disappear_confirmed, c 0.4 = 0.0 [0.0, 1.9]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 8.0; S; c0.4
+- speed cut %, alarm_only_disappear, c 0.4 = 59.7 [59.7, 59.7]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 8.0; S; c0.4
+- speed cut %, alarm_only_phantom, c 0.4 = 59.7 [59.7, 59.7]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 8.0; S; c0.4
+- collision %, disappear_confirmed, c 0.5 = 0.0 [0.0, 1.9]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 8.0; C; c0.5
+- speed cut %, alarm_only_disappear, c 0.5 = 41.5 [41.5, 41.5]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 8.0; C; c0.5
+- speed cut %, alarm_only_phantom, c 0.5 = 25.8 [25.8, 25.8]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 8.0; C; c0.5
+- collision %, disappear_confirmed, c 0.5 = 0.0 [0.0, 1.9]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 8.0; S; c0.5
+- speed cut %, alarm_only_disappear, c 0.5 = 49.7 [49.7, 49.7]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 8.0; S; c0.5
+- speed cut %, alarm_only_phantom, c 0.5 = 49.7 [49.7, 49.7]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 8.0; S; c0.5
+- collision %, disappear_confirmed, c 0.6 = 0.0 [0.0, 1.9]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 8.0; C; c0.6
+- speed cut %, alarm_only_disappear, c 0.6 = 32.4 [32.4, 32.5]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 8.0; C; c0.6
+- speed cut %, alarm_only_phantom, c 0.6 = 16.6 [16.6, 16.6]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 8.0; C; c0.6
+- collision %, disappear_confirmed, c 0.6 = 0.0 [0.0, 1.9]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 8.0; S; c0.6
+- speed cut %, alarm_only_disappear, c 0.6 = 39.7 [39.7, 39.7]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 8.0; S; c0.6
+- speed cut %, alarm_only_phantom, c 0.6 = 39.7 [39.7, 39.7]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 8.0; S; c0.6
+- collision %, disappear_confirmed, c 0.7 = 0.0 [0.0, 1.9]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 8.0; C; c0.7
+- speed cut %, alarm_only_disappear, c 0.7 = 24.4 [24.4, 24.4]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 8.0; C; c0.7
+- speed cut %, alarm_only_phantom, c 0.7 = 11.2 [11.2, 11.2]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 8.0; C; c0.7
+- collision %, disappear_confirmed, c 0.7 = 0.0 [0.0, 1.9]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 8.0; S; c0.7
+- speed cut %, alarm_only_disappear, c 0.7 = 29.8 [29.8, 29.8]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 8.0; S; c0.7
+- speed cut %, alarm_only_phantom, c 0.7 = 29.8 [29.8, 29.8]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 8.0; S; c0.7
+- collision %, disappear_confirmed, c 0.8 = 0.0 [0.0, 1.9]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 8.0; C; c0.8
+- speed cut %, alarm_only_disappear, c 0.8 = 19.0 [19.0, 19.0]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 8.0; C; c0.8
+- speed cut %, alarm_only_phantom, c 0.8 = 7.2 [7.2, 7.2]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 8.0; C; c0.8
+- collision %, disappear_confirmed, c 0.8 = 0.0 [0.0, 1.9]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 8.0; S; c0.8
+- speed cut %, alarm_only_disappear, c 0.8 = 19.8 [19.8, 19.8]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 8.0; S; c0.8
+- speed cut %, alarm_only_phantom, c 0.8 = 19.8 [19.8, 19.8]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 8.0; S; c0.8
+- collision %, disappear_confirmed, c 1.0 = 0.0 [0.0, 1.9]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 8.0; C; c1.0
+- speed cut %, alarm_only_disappear, c 1.0 = 0.5 [0.5, 0.5]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 8.0; C; c1.0
+- speed cut %, alarm_only_phantom, c 1.0 = 0.0 [-0.0, 0.0]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 8.0; C; c1.0
+- collision %, disappear_confirmed, c 1.0 = 0.0 [0.0, 1.9]; results/s3_caps/sweep_s3_caps.csv; disappear_confirmed; 8.0; S; c1.0
+- speed cut %, alarm_only_disappear, c 1.0 = -0.0 [-0.0, -0.0]; results/s3_caps/sweep_s3_caps.csv; alarm_only_disappear; 8.0; S; c1.0
+- speed cut %, alarm_only_phantom, c 1.0 = -0.0 [-0.0, -0.0]; results/s3_caps/sweep_s3_caps.csv; alarm_only_phantom; 8.0; S; c1.0
+
+## 5. Grid winners (condition C)
+- largest cut: guard family exposure, period 1, on 1: speed cut %; restriction %; added brake s; request % = 51.7 [51.7, 51.7]; 87; 0.88; 100; results/s3_grid/sweep_s3_grid.csv; alarm_grid_exposure_1_1; 13.9; C; base
+- largest cut without request (request rate <= 5 percent): guard family disappear, period 2, on 1: speed cut %; restriction %; added brake s; request % = 35.5 [35.5, 35.5]; 92; 0.51; 1.0; results/s3_grid/sweep_s3_grid.csv; alarm_grid_disappear_2_1; 13.9; C; base
+- largest cut: guard family exposure, period 1, on 1: speed cut %; restriction %; added brake s; request % = 53.7 [53.7, 53.7]; 87; 0.56; 100; results/s3_grid/sweep_s3_grid.csv; alarm_grid_exposure_1_1; 8.0; C; base
+- largest cut without request (request rate <= 5 percent): guard family projection, period 20, on 13: speed cut %; restriction %; added brake s; request % = 16.6 [16.6, 16.6]; 56; 2.89; 1.0; results/s3_grid/sweep_s3_grid.csv; alarm_grid_projection_20_13; 8.0; C; base
+
+## 6. Q1 split by the guard's draw (s3_q1; disappear_confirmed; collisions / seeds, rate [Wilson 95 percent])
+- collisions, class MISSED, condition A, misfamily 0.0 = 40 / 40 = 100 [91, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; A; A_ref
+- collisions, class CORRECT, condition A, misfamily 0.0 = 160 / 160 = 100 [98, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; A; A_ref
+- collisions, class ALL, condition A, misfamily 0.0 = 200 / 200 = 100 [98, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; A; A_ref
+- collisions, class MISSED, C default, misfamily 0.0 = 40 / 40 = 100 [91, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; default
+- collisions, class CORRECT, C default, misfamily 0.0 = 0 / 160 = 0.0 [0.0, 2.3]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; default
+- collisions, class ALL, C default, misfamily 0.0 = 40 / 200 = 20 [15, 26]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; default
+- collisions, class MISSED, C hold_off, misfamily 0.0 = 40 / 40 = 100 [91, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; hold_off
+- collisions, class CORRECT, C hold_off, misfamily 0.0 = 0 / 160 = 0.0 [0.0, 2.3]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; hold_off
+- collisions, class ALL, C hold_off, misfamily 0.0 = 40 / 200 = 20 [15, 26]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; hold_off
+- collisions, class MISSED, C caps_off, misfamily 0.0 = 40 / 40 = 100 [91, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; caps_off
+- collisions, class CORRECT, C caps_off, misfamily 0.0 = 0 / 160 = 0.0 [0.0, 2.3]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; caps_off
+- collisions, class ALL, C caps_off, misfamily 0.0 = 40 / 200 = 20 [15, 26]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; caps_off
+- collisions, class MISSED, C both_off, misfamily 0.0 = 40 / 40 = 100 [91, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; both_off
+- collisions, class CORRECT, C both_off, misfamily 0.0 = 157 / 160 = 98 [95, 99]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; both_off
+- collisions, class ALL, C both_off, misfamily 0.0 = 197 / 200 = 98 [96, 99]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; both_off
+- collisions, class MISSED, condition A, misfamily 0.1 = 40 / 40 = 100 [91, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; A; A_ref
+- collisions, class WRONG_FAMILY, condition A, misfamily 0.1 = 20 / 20 = 100 [84, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; A; A_ref
+- collisions, class CORRECT, condition A, misfamily 0.1 = 140 / 140 = 100 [97, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; A; A_ref
+- collisions, class ALL, condition A, misfamily 0.1 = 200 / 200 = 100 [98, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; A; A_ref
+- collisions, class MISSED, C default, misfamily 0.1 = 40 / 40 = 100 [91, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; default
+- collisions, class WRONG_FAMILY, C default, misfamily 0.1 = 0 / 20 = 0.0 [0.0, 16]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; default
+- collisions, class CORRECT, C default, misfamily 0.1 = 0 / 140 = 0.0 [0.0, 2.7]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; default
+- collisions, class ALL, C default, misfamily 0.1 = 40 / 200 = 20 [15, 26]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; default
+- collisions, class MISSED, C hold_off, misfamily 0.1 = 40 / 40 = 100 [91, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; hold_off
+- collisions, class WRONG_FAMILY, C hold_off, misfamily 0.1 = 0 / 20 = 0.0 [0.0, 16]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; hold_off
+- collisions, class CORRECT, C hold_off, misfamily 0.1 = 0 / 140 = 0.0 [0.0, 2.7]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; hold_off
+- collisions, class ALL, C hold_off, misfamily 0.1 = 40 / 200 = 20 [15, 26]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; hold_off
+- collisions, class MISSED, C caps_off, misfamily 0.1 = 40 / 40 = 100 [91, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; caps_off
+- collisions, class WRONG_FAMILY, C caps_off, misfamily 0.1 = 16 / 20 = 80 [58, 92]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; caps_off
+- collisions, class CORRECT, C caps_off, misfamily 0.1 = 0 / 140 = 0.0 [0.0, 2.7]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; caps_off
+- collisions, class ALL, C caps_off, misfamily 0.1 = 56 / 200 = 28 [22, 35]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; caps_off
+- collisions, class MISSED, C both_off, misfamily 0.1 = 40 / 40 = 100 [91, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; both_off
+- collisions, class WRONG_FAMILY, C both_off, misfamily 0.1 = 16 / 20 = 80 [58, 92]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; both_off
+- collisions, class CORRECT, C both_off, misfamily 0.1 = 138 / 140 = 99 [95, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; both_off
+- collisions, class ALL, C both_off, misfamily 0.1 = 194 / 200 = 97 [94, 99]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; both_off
+- collisions, class MISSED, condition A, misfamily 0.3 = 40 / 40 = 100 [91, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; A; A_ref
+- collisions, class WRONG_FAMILY, condition A, misfamily 0.3 = 52 / 52 = 100 [93, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; A; A_ref
+- collisions, class CORRECT, condition A, misfamily 0.3 = 108 / 108 = 100 [97, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; A; A_ref
+- collisions, class ALL, condition A, misfamily 0.3 = 200 / 200 = 100 [98, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; A; A_ref
+- collisions, class MISSED, C default, misfamily 0.3 = 40 / 40 = 100 [91, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; default
+- collisions, class WRONG_FAMILY, C default, misfamily 0.3 = 0 / 52 = 0.0 [0.0, 6.9]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; default
+- collisions, class CORRECT, C default, misfamily 0.3 = 0 / 108 = 0.0 [0.0, 3.4]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; default
+- collisions, class ALL, C default, misfamily 0.3 = 40 / 200 = 20 [15, 26]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; default
+- collisions, class MISSED, C hold_off, misfamily 0.3 = 40 / 40 = 100 [91, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; hold_off
+- collisions, class WRONG_FAMILY, C hold_off, misfamily 0.3 = 0 / 52 = 0.0 [0.0, 6.9]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; hold_off
+- collisions, class CORRECT, C hold_off, misfamily 0.3 = 0 / 108 = 0.0 [0.0, 3.4]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; hold_off
+- collisions, class ALL, C hold_off, misfamily 0.3 = 40 / 200 = 20 [15, 26]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; hold_off
+- collisions, class MISSED, C caps_off, misfamily 0.3 = 40 / 40 = 100 [91, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; caps_off
+- collisions, class WRONG_FAMILY, C caps_off, misfamily 0.3 = 44 / 52 = 85 [72, 92]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; caps_off
+- collisions, class CORRECT, C caps_off, misfamily 0.3 = 0 / 108 = 0.0 [0.0, 3.4]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; caps_off
+- collisions, class ALL, C caps_off, misfamily 0.3 = 84 / 200 = 42 [35, 49]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; caps_off
+- collisions, class MISSED, C both_off, misfamily 0.3 = 40 / 40 = 100 [91, 100]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; both_off
+- collisions, class WRONG_FAMILY, C both_off, misfamily 0.3 = 44 / 52 = 85 [72, 92]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; both_off
+- collisions, class CORRECT, C both_off, misfamily 0.3 = 106 / 108 = 98 [93, 99]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; both_off
+- collisions, class ALL, C both_off, misfamily 0.3 = 190 / 200 = 95 [91, 97]; results/s3_q1/q1_table.csv; disappear_confirmed; 13.9; C; both_off
+- At 8.0 m/s: 0 collisions in every class, variant and misfamily rate (A included); results/s3_q1/q1_table.csv; disappear_confirmed; 8.0; A and C; all variants
+
+## 7. Time series for a figure (s3_traces; mean speed m/s; 100 seeds; 13.9 m/s)
+- mean speed 13.6439, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_disappear; 13.9; A; t_s 2
+- mean speed 13.6415, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_disappear; 13.9; A; t_s 5
+- mean speed 13.6415, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_disappear; 13.9; A; t_s 10
+- mean speed 13.6415, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_disappear; 13.9; A; t_s 20
+- mean speed 13.6415, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_disappear; 13.9; A; t_s 29
+- mean speed 12.4339, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_disappear; 13.9; C; t_s 2
+- mean speed 9.992, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_disappear; 13.9; C; t_s 5
+- mean speed 8.5194, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_disappear; 13.9; C; t_s 10
+- mean speed 8.3027, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_disappear; 13.9; C; t_s 20
+- mean speed 8.1506, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_disappear; 13.9; C; t_s 29
+- mean speed 11.5651, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_disappear; 13.9; O; t_s 2
+- mean speed 0.1921, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_disappear; 13.9; O; t_s 5
+- mean speed 0.0, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_disappear; 13.9; O; t_s 10
+- mean speed 0.0, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_disappear; 13.9; O; t_s 20
+- mean speed 2.2972, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_disappear; 13.9; O; t_s 29
+- mean speed 8.2465, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_disappear; 13.9; S0.6; t_s 2
+- mean speed 8.2456, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_disappear; 13.9; S0.6; t_s 5
+- mean speed 8.2456, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_disappear; 13.9; S0.6; t_s 10
+- mean speed 8.2456, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_disappear; 13.9; S0.6; t_s 20
+- mean speed 8.2456, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_disappear; 13.9; S0.6; t_s 29
+- mean speed 13.6439, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_phantom; 13.9; A; t_s 2
+- mean speed 13.6415, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_phantom; 13.9; A; t_s 5
+- mean speed 13.6415, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_phantom; 13.9; A; t_s 10
+- mean speed 13.6415, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_phantom; 13.9; A; t_s 20
+- mean speed 13.6415, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_phantom; 13.9; A; t_s 29
+- mean speed 12.6706, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_phantom; 13.9; C; t_s 2
+- mean speed 11.3387, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_phantom; 13.9; C; t_s 5
+- mean speed 10.8453, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_phantom; 13.9; C; t_s 10
+- mean speed 10.7551, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_phantom; 13.9; C; t_s 20
+- mean speed 13.4522, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_phantom; 13.9; C; t_s 29
+- mean speed 11.5076, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_phantom; 13.9; O; t_s 2
+- mean speed 0.1902, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_phantom; 13.9; O; t_s 5
+- mean speed 0.0, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_phantom; 13.9; O; t_s 10
+- mean speed 0.0, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_phantom; 13.9; O; t_s 20
+- mean speed 2.4697, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_phantom; 13.9; O; t_s 29
+- mean speed 8.2465, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_phantom; 13.9; S0.6; t_s 2
+- mean speed 8.2456, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_phantom; 13.9; S0.6; t_s 5
+- mean speed 8.2456, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_phantom; 13.9; S0.6; t_s 10
+- mean speed 8.2456, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_phantom; 13.9; S0.6; t_s 20
+- mean speed 8.2456, n 100; results/s3_traces/speed_vs_time.csv; alarm_only_phantom; 13.9; S0.6; t_s 29
+- mean speed 13.6519, n 100; results/s3_traces/speed_vs_gap.csv; disappear_confirmed; 13.9; A; gap 100.0 to 95.0 m
+- mean speed 13.458, n 100; results/s3_traces/speed_vs_gap.csv; disappear_confirmed; 13.9; A; gap 50.0 to 45.0 m
+- mean speed 13.3509, n 100; results/s3_traces/speed_vs_gap.csv; disappear_confirmed; 13.9; A; gap 20.0 to 15.0 m
+- mean speed 13.6084, n 100; results/s3_traces/speed_vs_gap.csv; disappear_confirmed; 13.9; A; gap 5.0 to 0.0 m
+- mean speed 13.6519, n 100; results/s3_traces/speed_vs_gap.csv; disappear_confirmed; 13.9; C; gap 100.0 to 95.0 m
+- mean speed 13.458, n 100; results/s3_traces/speed_vs_gap.csv; disappear_confirmed; 13.9; C; gap 50.0 to 45.0 m
+- mean speed 8.3337, n 100; results/s3_traces/speed_vs_gap.csv; disappear_confirmed; 13.9; C; gap 20.0 to 15.0 m
+- mean speed 2.7263, n 100; results/s3_traces/speed_vs_gap.csv; disappear_confirmed; 13.9; C; gap 5.0 to 0.0 m
+- mean speed 8.2461, n 100; results/s3_traces/speed_vs_gap.csv; disappear_confirmed; 13.9; S0.6; gap 100.0 to 95.0 m
+- mean speed 8.2456, n 100; results/s3_traces/speed_vs_gap.csv; disappear_confirmed; 13.9; S0.6; gap 50.0 to 45.0 m
+- mean speed 8.2456, n 100; results/s3_traces/speed_vs_gap.csv; disappear_confirmed; 13.9; S0.6; gap 20.0 to 15.0 m
+- mean speed 0.3691, n 100; results/s3_traces/speed_vs_gap.csv; disappear_confirmed; 13.9; S0.6; gap 5.0 to 0.0 m
+
+## 8. Steering ramp of the supervisor (selfcheck 19; growth 0.14 per tick, band 0.3, 0.05 s per tick)
+- command 0.8 from previous output 0.0: applied 0.30, 0.44, 0.58, 0.72, 0.80; reached after 4 ticks = 0.20 s (measured steer_delay_s of the simulator 0.2 s); selfcheck.py; any suspected family; 13.9 (simulator check); C
+- command 1.0 from previous output 0.0: 0.30, 0.44, 0.58, 0.72, 0.86, 1.00; reached after 5 ticks = 0.25 s; the ramp spans 6 ticks = 0.3 s counting the first limited tick; selfcheck.py
+- command 0.8 from the band edge 0.3: 3 ticks = 0.15 s; command 1.0 from 0.3: 4 ticks = 0.20 s; selfcheck.py

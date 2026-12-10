@@ -1,0 +1,138 @@
+{
+ "records_both": 270,
+ "both_include": 142,
+ "include_disagreements": 5,
+ "items": 41,
+ "fields": {
+  "include": {
+   "n": 270,
+   "percent_agreement": 98.1,
+   "kappa": 0.963
+  },
+  "type": {
+   "n": 142,
+   "percent_agreement": 98.6,
+   "kappa": 0.979
+  },
+  "mechanism": {
+   "n": 137,
+   "percent_agreement": 99.3,
+   "kappa": 0.991
+  },
+  "medium": {
+   "n": 137,
+   "percent_agreement": 96.4,
+   "kappa": 0.948
+  },
+  "task": {
+   "n": 137,
+   "percent_agreement": 92.7,
+   "kappa": 0.895
+  },
+  "a_phys": {
+   "n": 70,
+   "percent_agreement": 98.6,
+   "kappa": 0.95
+  },
+  "a_motion": {
+   "n": 70,
+   "percent_agreement": 92.9,
+   "kappa": 0.843
+  },
+  "a_stealth": {
+   "n": 70,
+   "percent_agreement": 90.0,
+   "kappa": 0.815
+  },
+  "a_commercial": {
+   "n": 70,
+   "percent_agreement": 100.0,
+   "kappa": 1.0
+  },
+  "d_family": {
+   "n": 36,
+   "percent_agreement": 88.9,
+   "kappa": 0.856
+  },
+  "d_fa": {
+   "n": 36,
+   "percent_agreement": 88.9,
+   "kappa": 0.514
+  },
+  "d_benign": {
+   "n": 36,
+   "percent_agreement": 86.1,
+   "kappa": 0.633
+  },
+  "d_lat": {
+   "n": 36,
+   "percent_agreement": 91.7,
+   "kappa": 0.813
+  },
+  "d_abst": {
+   "n": 36,
+   "percent_agreement": 94.4,
+   "kappa": -0.029
+  },
+  "d_adapt": {
+   "n": 36,
+   "percent_agreement": 94.4,
+   "kappa": -0.029
+  },
+  "d_real": {
+   "n": 36,
+   "percent_agreement": 75.0,
+   "kappa": 0.37
+  },
+  "d_code": {
+   "n": 36,
+   "percent_agreement": 94.4,
+   "kappa": 0.81
+  },
+  "b_effect": {
+   "n": 21,
+   "percent_agreement": 85.7,
+   "kappa": 0.829
+  },
+  "b_data": {
+   "n": 21,
+   "percent_agreement": 85.7,
+   "kappa": 0.797
+  },
+  "d_fa_Y_vs_notY": {
+   "n": 34,
+   "percent_agreement": 97.1,
+   "kappa": 0.785
+  },
+  "d_benign_Y_vs_notY": {
+   "n": 34,
+   "percent_agreement": 97.1,
+   "kappa": 0.841
+  },
+  "d_lat_Y_vs_notY": {
+   "n": 34,
+   "percent_agreement": 97.1,
+   "kappa": 0.841
+  },
+  "d_abst_Y_vs_notY": {
+   "n": 34,
+   "percent_agreement": 100.0,
+   "kappa": 1.0
+  },
+  "d_adapt_Y_vs_notY": {
+   "n": 34,
+   "percent_agreement": 100.0,
+   "kappa": 1.0
+  },
+  "d_real_Y_vs_notY": {
+   "n": 34,
+   "percent_agreement": 88.2,
+   "kappa": 0.544
+  },
+  "d_code_Y_vs_notY": {
+   "n": 34,
+   "percent_agreement": 100.0,
+   "kappa": 1.0
+  }
+ }
+}

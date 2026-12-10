@@ -1,0 +1,204 @@
+{
+ "final_group_ATTACK": {
+  "ids": 11,
+  "final_flags": {
+   "n": 11,
+   "d_fa": 3,
+   "d_fa_unclear": 0,
+   "d_benign": 0,
+   "d_benign_unclear": 0,
+   "d_lat": 2,
+   "d_lat_unclear": 3,
+   "d_abst": 0,
+   "d_abst_unclear": 0,
+   "d_adapt": 0,
+   "d_adapt_unclear": 0,
+   "d_real": 2,
+   "d_real_unclear": 2,
+   "d_code": 1,
+   "d_code_unclear": 1
+  },
+  "third_flags_same_records": {
+   "n": 11,
+   "d_fa": 3,
+   "d_fa_unclear": 0,
+   "d_benign": 0,
+   "d_benign_unclear": 0,
+   "d_lat": 2,
+   "d_lat_unclear": 3,
+   "d_abst": 0,
+   "d_abst_unclear": 0,
+   "d_adapt": 0,
+   "d_adapt_unclear": 0,
+   "d_real": 2,
+   "d_real_unclear": 0,
+   "d_code": 1,
+   "d_code_unclear": 0
+  },
+  "records_third_pass_did_not_code_as_defense": []
+ },
+ "final_group_LIGHTING": {
+  "ids": 22,
+  "final_flags": {
+   "n": 22,
+   "d_fa": 0,
+   "d_fa_unclear": 1,
+   "d_benign": 4,
+   "d_benign_unclear": 1,
+   "d_lat": 2,
+   "d_lat_unclear": 2,
+   "d_abst": 0,
+   "d_abst_unclear": 0,
+   "d_adapt": 0,
+   "d_adapt_unclear": 0,
+   "d_real": 4,
+   "d_real_unclear": 1,
+   "d_code": 3,
+   "d_code_unclear": 0
+  },
+  "third_flags_same_records": {
+   "n": 21,
+   "d_fa": 0,
+   "d_fa_unclear": 0,
+   "d_benign": 0,
+   "d_benign_unclear": 0,
+   "d_lat": 2,
+   "d_lat_unclear": 1,
+   "d_abst": 0,
+   "d_abst_unclear": 0,
+   "d_adapt": 0,
+   "d_adapt_unclear": 0,
+   "d_real": 0,
+   "d_real_unclear": 0,
+   "d_code": 3,
+   "d_code_unclear": 0
+  },
+  "records_third_pass_did_not_code_as_defense": [
+   "P2-P2734"
+  ]
+ },
+ "final_group_U": {
+  "ids": 2,
+  "final_flags": {
+   "n": 2,
+   "d_fa": 0,
+   "d_fa_unclear": 0,
+   "d_benign": 0,
+   "d_benign_unclear": 2,
+   "d_lat": 0,
+   "d_lat_unclear": 0,
+   "d_abst": 0,
+   "d_abst_unclear": 0,
+   "d_adapt": 0,
+   "d_adapt_unclear": 0,
+   "d_real": 1,
+   "d_real_unclear": 0,
+   "d_code": 0,
+   "d_code_unclear": 0
+  },
+  "third_flags_same_records": {
+   "n": 2,
+   "d_fa": 0,
+   "d_fa_unclear": 0,
+   "d_benign": 0,
+   "d_benign_unclear": 1,
+   "d_lat": 0,
+   "d_lat_unclear": 0,
+   "d_abst": 0,
+   "d_abst_unclear": 0,
+   "d_adapt": 0,
+   "d_adapt_unclear": 0,
+   "d_real": 1,
+   "d_real_unclear": 0,
+   "d_code": 0,
+   "d_code_unclear": 0
+  },
+  "records_third_pass_did_not_code_as_defense": []
+ },
+ "third_pass_own_groups": {
+  "ATTACK": {
+   "ids": 13,
+   "flags": {
+    "n": 13,
+    "d_fa": 3,
+    "d_fa_unclear": 0,
+    "d_benign": 0,
+    "d_benign_unclear": 1,
+    "d_lat": 2,
+    "d_lat_unclear": 3,
+    "d_abst": 0,
+    "d_abst_unclear": 0,
+    "d_adapt": 0,
+    "d_adapt_unclear": 0,
+    "d_real": 3,
+    "d_real_unclear": 0,
+    "d_code": 1,
+    "d_code_unclear": 0
+   }
+  },
+  "LIGHTING": {
+   "ids": 24,
+   "flags": {
+    "n": 24,
+    "d_fa": 0,
+    "d_fa_unclear": 0,
+    "d_benign": 0,
+    "d_benign_unclear": 0,
+    "d_lat": 3,
+    "d_lat_unclear": 1,
+    "d_abst": 0,
+    "d_abst_unclear": 0,
+    "d_adapt": 0,
+    "d_adapt_unclear": 0,
+    "d_real": 0,
+    "d_real_unclear": 0,
+    "d_code": 3,
+    "d_code_unclear": 0
+   }
+  },
+  "BOTH": {
+   "ids": 0,
+   "flags": {
+    "n": 0,
+    "d_fa": 0,
+    "d_fa_unclear": 0,
+    "d_benign": 0,
+    "d_benign_unclear": 0,
+    "d_lat": 0,
+    "d_lat_unclear": 0,
+    "d_abst": 0,
+    "d_abst_unclear": 0,
+    "d_adapt": 0,
+    "d_adapt_unclear": 0,
+    "d_real": 0,
+    "d_real_unclear": 0,
+    "d_code": 0,
+    "d_code_unclear": 0
+   }
+  },
+  "U": {
+   "ids": 0,
+   "flags": {
+    "n": 0,
+    "d_fa": 0,
+    "d_fa_unclear": 0,
+    "d_benign": 0,
+    "d_benign_unclear": 0,
+    "d_lat": 0,
+    "d_lat_unclear": 0,
+    "d_abst": 0,
+    "d_abst_unclear": 0,
+    "d_adapt": 0,
+    "d_adapt_unclear": 0,
+    "d_real": 0,
+    "d_real_unclear": 0,
+    "d_code": 0,
+    "d_code_unclear": 0
+   }
+  }
+ },
+ "third_pass_defense_records": 37,
+ "third_tested_attack_Y_among_lighting_final": 0,
+ "third_tested_attack_Y_among_all_third_lighting": 0,
+ "third_lighting_n": 24
+}

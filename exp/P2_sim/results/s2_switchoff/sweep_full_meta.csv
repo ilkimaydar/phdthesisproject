@@ -1,0 +1,17 @@
+key,value
+mode,full
+cells,44
+seeds_per_cell,200
+noevade_seeds,100
+runs,8800
+wall_s_last_invocation,59.3
+cells_this_invocation,44
+cpu_s_all_cells,801.7
+workers,16
+invariant_checked_seeds_per_cell,5
+invariant_violation_ticks,0
+onset_errors,0
+bootstrap_resamples,1000
+python,3.13.0
+timeline_rows,16
+timeline_ok,True

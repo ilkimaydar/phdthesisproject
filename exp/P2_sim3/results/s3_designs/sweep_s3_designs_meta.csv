@@ -1,0 +1,17 @@
+key,value
+mode,s3_designs
+cells,110
+seeds_per_cell,200
+noevade_seeds,200
+runs,22000
+wall_s_last_invocation,131.1
+cells_this_invocation,110
+cpu_s_all_cells,1862.7
+workers,16
+invariant_checked_seeds_per_cell,5
+invariant_violation_ticks,0
+onset_errors,0
+bootstrap_resamples,1000
+python,3.13.0
+timeline_rows,16
+timeline_ok,True

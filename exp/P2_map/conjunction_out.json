@@ -1,0 +1,74 @@
+{
+ "defenses": 35,
+ "tested_attack_Y": 11,
+ "tested_attack_U": 2,
+ "benign_Y": 4,
+ "benign_U": 3,
+ "both_Y": 0,
+ "both_Y_or_U": 2,
+ "tested_attack_Y_benign_unclear": 0,
+ "benign_Y_ids": [
+  "P2-P2715",
+  "P2-P2717",
+  "P2-P2718",
+  "P2-P2734"
+ ],
+ "benign_Y_tested_attack": {
+  "P2-P2715": "N",
+  "P2-P2717": "N",
+  "P2-P2718": "N",
+  "P2-P2734": "N"
+ },
+ "probed": 16,
+ "probe_benign_Y": 0,
+ "probe_benign_U": 4,
+ "probe_tested_attack_Y": 3,
+ "probe_both_Y": 0,
+ "probe_both_Y_or_U": 2,
+ "attacks": 70,
+ "a_phys_by_medium": {
+  "N|SIMULATED": 6,
+  "U|BOTH": 1,
+  "U|PHYSICAL": 3,
+  "U|SIMULATED": 1,
+  "Y|BOTH": 33,
+  "Y|PHYSICAL": 26
+ },
+ "task_attack": {
+  "CLASSIFICATION": 36,
+  "SEG_LANE": 3,
+  "OTHER": 6,
+  "DETECTION": 16,
+  "PIPELINE": 6,
+  "TRACKING_FLOW": 3
+ },
+ "recall_fa": {
+  "k": 1,
+  "n": 7,
+  "pct": 14.3,
+  "wilson95": [
+   2.6,
+   51.3
+  ]
+ },
+ "recall_code": {
+  "k": 3,
+  "n": 7,
+  "pct": 42.9,
+  "wilson95": [
+   15.8,
+   75.0
+  ]
+ },
+ "zero_of_3_upper": 56.2,
+ "zero_of_11_upper": 25.9,
+ "low_conf_by_type": {
+  "ATTACK": 9,
+  "DEFENSE": 22,
+  "BENIGN": 10,
+  "SURVEY": 3,
+  "RESOURCE": 2
+ },
+ "low_conf_total": 46,
+ "low_conf_attack_defenses": 5
+}

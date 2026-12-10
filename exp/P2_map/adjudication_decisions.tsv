@@ -1,0 +1,74 @@
+paper_id	field	c1	c2	final	adopted	reason
+P2-P210	include	Y	N	N	C2	Generic sign-change defense; light only listed among attack examples
+P2-P242	medium	BOTH	NA	BOTH	C1	Synthetic and real datasets both used; benign medium follows b_data BOTH
+P2-P307	a_stealth	Y	U	U	C2	Only "harder to detect" than patches; no claim of invisibility to humans
+P2-P316	medium	NA	SIMULATED	NA	C1	Abstract does not state whether attacks were physical or emulated
+P2-P334	type	DEFENSE	BENIGN	DEFENSE	C1	Glare reduction framed as robustness ("resilience against glare"), so DEFENSE
+P2-P334	task	PIPELINE	OTHER	OTHER	C2	Five separately evaluated perception tasks, no integrated stack: OTHER
+P2-P334	d_family	RESTORATION		RESTORATION	C1	Follows DEFENSE type; RESTORATION family
+P2-P334	d_fa	N		N	C1	Follows DEFENSE type; text does not state it
+P2-P334	d_benign	N		N	C1	Follows DEFENSE type; text does not state it
+P2-P334	d_lat	N		N	C1	Follows DEFENSE type; text does not state it
+P2-P334	d_abst	N		N	C1	Follows DEFENSE type; text does not state it
+P2-P334	d_adapt	N		N	C1	Follows DEFENSE type; text does not state it
+P2-P334	d_real	N		N	C1	Follows DEFENSE type; text does not state it
+P2-P334	d_code	N		N	C1	Follows DEFENSE type; text does not state it
+P2-P334	b_effect		FLARE_GLARE		C1	Benign fields null for DEFENSE
+P2-P334	b_data		NA		C1	Benign fields null for DEFENSE
+P2-P341	medium	NA	SIMULATED	NA	C1	Abstract does not say attack images are real or emulated
+P2-P341	d_real	U	N	N	C2	No real recordings or data named in the text
+P2-P345	a_phys	U	Y	Y	C2	Real-world signs tested physically; medium BOTH implies a physical light test
+P2-P408	a_stealth	N	U	U	C2	Patch dormant without laser, but no claim of being unnoticeable
+P2-P413	a_stealth	U	Y	U	C1	Hedged claim: "in some cases may be unnoticeable"
+P2-P422	task	DETECTION	OTHER	DETECTION	C1	Blinding is aimed at object detection failure
+P2-P422	d_real	U	N	U	C1	Driving environment named but attack recordings not stated
+P2-P424	medium	NA	SIMULATED	NA	C1	Abstract says only "HDR dataset"; real or synthetic not stated
+P2-P424	b_data	NA	REAL	NA	C1	Data origin not stated in text
+P2-P432	a_stealth	U	N	N	C2	Title-only record; no stealth text
+P2-P525	a_motion	N	U	U	C2	Only simulated system-level collision assessments; no moving trial described
+P2-P1603	include	Y	N	N	C2	Night is one of four adverse conditions; weather dominates, light not main subject
+P2-P1617	d_fa	N	U	U	C2	Handles normal and adverse images, but no clean-input accuracy stated
+P2-P2420	task	PIPELINE	OTHER	OTHER	C2	Off-road robot mobility, not a driving stack or driver-assistance product
+P2-P2603	a_motion	U	N	N	C2	Dynamics only in motivation; no moving trial described
+P2-P2606	medium	BOTH	PHYSICAL	PHYSICAL	C2	Simulation only inside optimisation; evaluation physically projected onto real scenes
+P2-P2614	a_motion	U	N	N	C2	Physical evaluation under environmental variation; no motion stated
+P2-P2617	task	OTHER	NA	NA	C2	Scored by restored image quality; no recognition task stated
+P2-P2620	task	OTHER	CLASSIFICATION	OTHER	C1	Abstract names only a deep network; classification not stated
+P2-P2622	mechanism	PROJECTED	OTHER_LIGHT	OTHER_LIGHT	C2	Light device not named; projector not stated
+P2-P2622	task	OTHER	CLASSIFICATION	OTHER	C1	Zero-shot classification, captioning and VQA: more than classification
+P2-P2622	a_stealth	U	N	N	C2	Abstract makes no stealth claim
+P2-P2623	type	BENIGN	DEFENSE	BENIGN	C1	No attack or robustness framing; active headlight correction of low light: BENIGN
+P2-P2623	d_family		OTHER		C1	Defense fields null for BENIGN
+P2-P2623	d_fa		N		C1	Defense fields null for BENIGN
+P2-P2623	d_benign		N		C1	Defense fields null for BENIGN
+P2-P2623	d_lat		N		C1	Defense fields null for BENIGN
+P2-P2623	d_abst		N		C1	Defense fields null for BENIGN
+P2-P2623	d_adapt		N		C1	Defense fields null for BENIGN
+P2-P2623	d_real		N		C1	Defense fields null for BENIGN
+P2-P2623	d_code		N		C1	Defense fields null for BENIGN
+P2-P2623	b_effect	LOW_LIGHT_NIGHT		LOW_LIGHT_NIGHT	C1	Follows BENIGN type
+P2-P2623	b_data	BOTH		BOTH	C1	Physical and simulated experiments stated
+P2-P2633	task	OTHER	NA	NA	C2	Scored by image restoration; no recognition task stated
+P2-P2633	d_benign	N	U	U	C2	Varied ambient illumination hints at benign light; not hard negatives
+P2-P2702	a_motion	N	U	N	C1	Physical-world tests; no moving vehicle or camera stated
+P2-P2703	d_fa	U	Y	Y	C2	Catalog reports functionality-preserving rate on benign inputs
+P2-P2703	d_benign	N	U	N	C1	Daylight and LED only in the principle; no test against them
+P2-P2711	a_stealth	Y	U	Y	C1	Text: injected laser appears to be a genuine light source
+P2-P2712	task	OTHER	NA	NA	C2	No recognition model evaluated; imaging measurement only
+P2-P2713	task	OTHER	NA	NA	C2	Camera flicker metrics; no recognition task evaluated
+P2-P2714	task	OTHER	NA	NA	C2	Flicker mitigation benchmark; no recognition task named
+P2-P2715	d_lat	Y	U	Y	C1	Text states microsecond reaction and low latency (hardware timing)
+P2-P2715	d_real	N	Y	Y	C2	Real tunnel drives used; lighting-effect defenses count real recordings of the effect
+P2-P2717	d_real	N	Y	Y	C2	Dataset captured under real highway tunnel conditions
+P2-P2718	d_family	OTHER	RESTORATION	OTHER	C1	Feature-domain fusion inside detector is not image restoration
+P2-P2718	d_real	N	U	U	C2	Test frames across lighting scenes but capture not stated as real
+P2-P2721	a_stealth	U	N	N	C2	No stealth claim in text
+P2-P2723	include	Y	N	N	C2	Zoom lens changes image scale, not light; no light medium
+P2-P2734	d_benign	Y	U	Y	C1	Test set of extreme-lighting images named in the text
+P2-P2734	d_real	N	Y	Y	C2	Real-world out-of-distribution set stated
+P2-P2743	d_family	OTHER	TRAINING	OTHER	C1	Keypoint learning plus loop closure; not augmentation or robust training alone
+P2-P2743	d_real	N	Y	Y	C2	Real underground and on-road driving tests stated
+P2-P2808	a_motion	N	U	U	C2	Object speeds varied; camera or vehicle motion not stated
+P2-P2809	include	N	Y	N	C1	Thermal-infrared imaging is outside visible and near-infrared scope
+P2-P2811	b_effect	OTHER	FLARE_GLARE	OTHER	C1	Mixed weather and sensor comparison; glare one finding of several
+P2-P2812	include	N	Y	N	C1	Reported results are fog only; night only mentioned; light not main subject

@@ -1,0 +1,267 @@
+{
+ "sample": 63,
+ "third_pass_records": 63,
+ "missing": [],
+ "fields": {
+  "include": {
+   "n": 63,
+   "agree": 61,
+   "agree_pct": 96.8,
+   "kappa": 0.881
+  },
+  "type": {
+   "n": 52,
+   "agree": 49,
+   "agree_pct": 94.2,
+   "kappa": 0.886
+  },
+  "mechanism": {
+   "n": 50,
+   "agree": 48,
+   "agree_pct": 96.0,
+   "kappa": 0.937
+  },
+  "medium": {
+   "n": 50,
+   "agree": 35,
+   "agree_pct": 70.0,
+   "kappa": 0.588
+  },
+  "task": {
+   "n": 50,
+   "agree": 45,
+   "agree_pct": 90.0,
+   "kappa": 0.813
+  },
+  "a_phys": {
+   "n": 7,
+   "agree": 7,
+   "agree_pct": 100.0,
+   "kappa": 1.0
+  },
+  "a_phys_Y_vs_notY": {
+   "n": 7,
+   "agree": 7,
+   "agree_pct": 100.0,
+   "kappa": 1.0
+  },
+  "a_motion": {
+   "n": 7,
+   "agree": 6,
+   "agree_pct": 85.7,
+   "kappa": 0.611
+  },
+  "a_motion_Y_vs_notY": {
+   "n": 7,
+   "agree": 7,
+   "agree_pct": 100.0,
+   "kappa": 1.0
+  },
+  "a_stealth": {
+   "n": 7,
+   "agree": 5,
+   "agree_pct": 71.4,
+   "kappa": 0.548
+  },
+  "a_stealth_Y_vs_notY": {
+   "n": 7,
+   "agree": 6,
+   "agree_pct": 85.7,
+   "kappa": 0.72
+  },
+  "a_commercial": {
+   "n": 7,
+   "agree": 7,
+   "agree_pct": 100.0,
+   "kappa": 1.0
+  },
+  "a_commercial_Y_vs_notY": {
+   "n": 7,
+   "agree": 7,
+   "agree_pct": 100.0,
+   "kappa": 1.0
+  },
+  "d_family": {
+   "n": 34,
+   "agree": 30,
+   "agree_pct": 88.2,
+   "kappa": 0.852
+  },
+  "d_fa": {
+   "n": 34,
+   "agree": 33,
+   "agree_pct": 97.1,
+   "kappa": 0.843
+  },
+  "d_fa_Y_vs_notY": {
+   "n": 34,
+   "agree": 34,
+   "agree_pct": 100.0,
+   "kappa": 1.0
+  },
+  "d_benign": {
+   "n": 34,
+   "agree": 29,
+   "agree_pct": 85.3,
+   "kappa": 0.258
+  },
+  "d_benign_Y_vs_notY": {
+   "n": 34,
+   "agree": 31,
+   "agree_pct": 91.2,
+   "kappa": 0.0
+  },
+  "d_lat": {
+   "n": 34,
+   "agree": 33,
+   "agree_pct": 97.1,
+   "kappa": 0.928
+  },
+  "d_lat_Y_vs_notY": {
+   "n": 34,
+   "agree": 34,
+   "agree_pct": 100.0,
+   "kappa": 1.0
+  },
+  "d_abst": {
+   "n": 34,
+   "agree": 34,
+   "agree_pct": 100.0,
+   "kappa": 1.0
+  },
+  "d_abst_Y_vs_notY": {
+   "n": 34,
+   "agree": 34,
+   "agree_pct": 100.0,
+   "kappa": 1.0
+  },
+  "d_adapt": {
+   "n": 34,
+   "agree": 34,
+   "agree_pct": 100.0,
+   "kappa": 1.0
+  },
+  "d_adapt_Y_vs_notY": {
+   "n": 34,
+   "agree": 34,
+   "agree_pct": 100.0,
+   "kappa": 1.0
+  },
+  "d_real": {
+   "n": 34,
+   "agree": 28,
+   "agree_pct": 82.4,
+   "kappa": 0.438
+  },
+  "d_real_Y_vs_notY": {
+   "n": 34,
+   "agree": 31,
+   "agree_pct": 91.2,
+   "kappa": 0.622
+  },
+  "d_code": {
+   "n": 34,
+   "agree": 33,
+   "agree_pct": 97.1,
+   "kappa": 0.874
+  },
+  "d_code_Y_vs_notY": {
+   "n": 34,
+   "agree": 34,
+   "agree_pct": 100.0,
+   "kappa": 1.0
+  },
+  "d_threat": {
+   "n": 34,
+   "agree": 32,
+   "agree_pct": 94.1,
+   "kappa": 0.881
+  },
+  "d_threat_ATTACK_vs_other": {
+   "n": 34,
+   "agree": 32,
+   "agree_pct": 94.1,
+   "kappa": 0.872
+  },
+  "d_tested_attack": {
+   "n": 34,
+   "agree": 32,
+   "agree_pct": 94.1,
+   "kappa": 0.881
+  }
+ },
+ "include_both_Y": 52,
+ "defense_both": 34,
+ "threat_both": 34,
+ "threat_counts_third": {
+  "LIGHTING": 24,
+  "ATTACK": 13
+ },
+ "threat_counts_final_same_ids": {
+  "LIGHTING": 21,
+  "U": 2,
+  "ATTACK": 11
+ },
+ "flag_counts_third_on_defenses_coded_defense_by_both": {
+  "d_fa": {
+   "N": 31,
+   "Y": 3
+  },
+  "d_benign": {
+   "N": 33,
+   "U": 1
+  },
+  "d_lat": {
+   "N": 26,
+   "U": 4,
+   "Y": 4
+  },
+  "d_abst": {
+   "N": 34
+  },
+  "d_adapt": {
+   "N": 34
+  },
+  "d_real": {
+   "N": 31,
+   "Y": 3
+  },
+  "d_code": {
+   "N": 30,
+   "Y": 4
+  }
+ },
+ "flag_counts_final_on_same_defenses": {
+  "d_fa": {
+   "U": 1,
+   "N": 30,
+   "Y": 3
+  },
+  "d_benign": {
+   "N": 28,
+   "U": 3,
+   "Y": 3
+  },
+  "d_lat": {
+   "N": 25,
+   "U": 5,
+   "Y": 4
+  },
+  "d_abst": {
+   "N": 34
+  },
+  "d_adapt": {
+   "N": 34
+  },
+  "d_real": {
+   "N": 25,
+   "Y": 6,
+   "U": 3
+  },
+  "d_code": {
+   "N": 29,
+   "Y": 4,
+   "U": 1
+  }
+ }
+}
