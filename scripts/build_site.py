@@ -1004,6 +1004,10 @@ def write(path, text):
 
 
 def _text_bytes(text):
+    # Text outputs are staged as bytes (Phase D write_bytes), so no platform
+    # newline translation can occur on write; normalizing here guarantees
+    # LF-only text on every platform and checkout (IMP_G4_DRIFT_FIX).
+    text = str(text).replace("\r\n", "\n").replace("\r", "\n")
     return (text.strip() + "\n").encode("utf-8")
 
 
@@ -1114,6 +1118,110 @@ def _write_staging(out, outputs):
         pass
 
 
+def _stale_guard_fail(message):
+    print("STALE_CLEANUP_ERROR %s" % message, file=sys.stderr)
+    raise SystemExit(1)
+
+
+_REPARSE_POINT = 0x400  # FILE_ATTRIBUTE_REPARSE_POINT (Windows junctions/reparse points)
+
+
+def _entry_is_link(entry):
+    # Symlinks and Windows junctions/reparse points: is_symlink() alone misses
+    # junctions, and following one would delete through the link. Never descend.
+    if entry.is_symlink():
+        return True
+    try:
+        attrs = entry.stat(follow_symlinks=False).st_file_attributes
+    except (OSError, AttributeError):
+        return False
+    return bool(attrs & _REPARSE_POINT)
+
+
+def _path_is_link(path):
+    if path.is_symlink():
+        return True
+    try:
+        attrs = path.lstat().st_file_attributes
+    except (OSError, AttributeError):
+        return False
+    return bool(attrs & _REPARSE_POINT)
+
+
+def _plan_stale_deletions(out, outputs, root=ROOT):
+    """Plan removal of output files that this build does not render.
+
+    Called after Phase C and before any write: the deletion set is computed
+    and every guard asserted here, so a guard failure exits before staging
+    writes anything and before anything is deleted. Deletion itself happens
+    in _remove_stale_outputs after a successful staging write. A stale file
+    is any file under out whose POSIX relative path is not in outputs, so a
+    hand-placed file such as keepme.txt is deleted too."""
+    out = pathlib.Path(out).resolve()
+    repo = pathlib.Path(root).resolve()
+    if out.parent == out:
+        _stale_guard_fail("output directory is the filesystem root: %s" % out)
+    if out == repo or out in repo.parents:
+        _stale_guard_fail("output directory is the repository root or an ancestor of it: %s" % out)
+    if not out.exists():
+        return [], []
+    if not out.is_dir():
+        _stale_guard_fail("output path exists and is not a directory: %s" % out)
+    stale, subdirs = [], []
+
+    def walk(directory):
+        for entry in sorted(os.scandir(directory), key=lambda item: item.name):
+            path = pathlib.Path(entry.path)
+            rel = path.relative_to(out).as_posix()
+            if _entry_is_link(entry):
+                # Never follow a link (symlink or junction/reparse point):
+                # a stale deletion may unlink the link itself only, and only
+                # when its target stays in its directory.
+                if path.resolve().parent != path.parent.resolve():
+                    _stale_guard_fail("symlinked entry points outside its directory: %s" % path)
+                if rel not in outputs:
+                    stale.append(path)
+                continue
+            if entry.is_dir(follow_symlinks=False):
+                walk(path)
+                subdirs.append(path)
+            elif entry.is_file(follow_symlinks=False):
+                if rel not in outputs:
+                    resolved = path.resolve()
+                    if resolved == out or out not in resolved.parents:
+                        _stale_guard_fail("stale path resolves outside output directory: %s" % path)
+                    stale.append(path)
+            else:
+                _stale_guard_fail("unsupported special file in output directory: %s" % path)
+
+    walk(out)
+    return stale, subdirs
+
+
+def _remove_stale_outputs(out, stale, subdirs):
+    """Delete the planned stale files after a successful staging write.
+
+    Print each deletion. Subdirectories are pruned only when empty; the
+    output directory itself is never removed."""
+    out = pathlib.Path(out).resolve()
+    for path in stale:
+        if _path_is_link(path):
+            # Unlink the link itself only; a directory link/junction may need
+            # rmdir on Windows, which likewise removes only the link.
+            try:
+                path.unlink()
+            except OSError:
+                path.rmdir()
+        else:
+            path.unlink()
+        print("removed stale file: %s" % path.relative_to(out).as_posix())
+    for directory in subdirs:
+        try:
+            directory.rmdir()
+        except OSError:
+            pass
+
+
 def build(out, labels=None, root=ROOT):
     # Phase A: validate closed data and required fonts before rendering anything.
     errors = validate_projects() + validate_status_constant()
@@ -1188,8 +1296,13 @@ def build(out, labels=None, root=ROOT):
         _print_errors(errors)
         raise SystemExit(1)
 
+    # Phase C2: compute stale-output deletions and assert the cleanup guards
+    # before writing anything; actual deletion follows the staging write.
+    stale, stale_dirs = _plan_stale_deletions(out, outputs, root)
+
     # Phase D: staging write, per-file move into out.
     _write_staging(out, outputs)
+    _remove_stale_outputs(out, stale, stale_dirs)
     return n
 
 
