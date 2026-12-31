@@ -39,10 +39,12 @@ TOPICS = {
     "DECK_SRC": ("background", "Background sources"),
     "LIT_IEEE": ("ieee", "IEEE Xplore search pass"),
     "EMBED_1": ("embedded", "Vehicle computing platforms and latency budgets"),
-    "LIT_OPT": ("optic", "Light and optic attacks (arXiv harvest)"),
-    "LIT_OPT2": ("optic2", "Light and optic attacks (journals and conferences)"),
-    "LIT_OPT3": ("optic3", "Infrared, shadow and remaining light-attack papers"),
+    "LIT_OPT": ("optic", "Light and optic attacks"),
+    "LIT_OPT2": ("optic", "Light and optic attacks"),
+    "LIT_OPT3": ("optic", "Light and optic attacks"),
 }
+
+PASSES = {"ieee", "background"}  # search passes, not topics
 
 CLOSEST = {
     "appearance": [],
@@ -237,16 +239,16 @@ def norm(text):
     return re.sub(r"[^a-z0-9]+", "", str(text or "").lower())
 
 
-def load_papers(labels=None):
+def load_papers(labels=None, root=ROOT):
     manifest = {}
-    path = ROOT / "work" / "OA_RESOLVE" / "oa_manifest.csv"
+    path = root / "work" / "OA_RESOLVE" / "oa_manifest.csv"
     if path.exists():
         with open(path, encoding="utf-8") as handle:
             for row in csv.DictReader(handle):
                 if row.get("pdf_url"):
                     manifest[row["paper_id"]] = row["pdf_url"]
     merged, order = {}, []
-    for csv_path in sorted((ROOT / "catalog").glob("P2_*_catalog.csv")):
+    for csv_path in sorted((root / "catalog").glob("P2_*_catalog.csv")):
         label = csv_path.stem[3:-8]
         if label not in TOPICS or (labels and label not in labels):
             continue
@@ -278,6 +280,38 @@ def load_papers(labels=None):
                 }
                 order.append(key)
     return [merged[k] for k in order]
+
+
+def mapping_records(root=ROOT):
+    path = root / "exp" / "P2_map" / "coding_final.tsv"
+    if not path.exists():
+        return 0
+    with open(path, encoding="utf-8", newline="") as handle:
+        return sum(1 for row in csv.DictReader(handle, delimiter="\t") if row.get("include") == "Y")
+
+
+def dataset_rows(root=ROOT):
+    path = root / "data-guide" / "datasets.csv"
+    if not path.exists():
+        return []
+    with open(path, encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def tool_files(root=ROOT):
+    folder = root / "tools"
+    return sorted(p.name for p in folder.glob("*.py")) if folder.is_dir() else []
+
+
+def stats(root=ROOT, labels=None):
+    """Numbers shown in the README and on the site, all counted from the files."""
+    papers = load_papers(labels, root)
+    topics = {t for p in papers for t in p["topics"]} - PASSES
+    return {"papers": len(papers),
+            "verified": sum(1 for p in papers if p["verification"] in ("VERIFIED", "ARXIV_API_VERIFIED")),
+            "open_pdf": sum(1 for p in papers if p["oa_pdf"]),
+            "topics": len(topics), "records": mapping_records(root),
+            "datasets": len(dataset_rows(root)), "tools": len(tool_files(root))}
 
 
 def page(title, active, body, built):

@@ -1,49 +1,100 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="Physical visual attacks on vehicle cameras: a road bend with amber light on the guardrail and a traffic sign with a sticker inside a detection box" width="100%">
+</p>
+
 # PhD thesis research: detecting physical visual attacks on object detection in autonomous vehicles
 
-Repository description: udcphdthesisrepository
+[![Shield](https://github.com/ilkimaydar/phdthesisproject/actions/workflows/shield.yml/badge.svg)](https://github.com/ilkimaydar/phdthesisproject/actions/workflows/shield.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-0072B2)](LICENSE) ![Python 3.10 or newer, standard library](https://img.shields.io/badge/python-3.10%2B_stdlib_only-555555)
 
-Working title of the current paper: **Lightweight and Explainable AI for Detecting Adversarial Attacks on Object Detection in Autonomous Vehicles.**
+A sticker, a shadow, a reflection or a projected light can make a vehicle's camera miss a sign, read it wrongly, or see something that is not there. This PhD research by Ilkim Aydar asks whether cheap, explainable checks around an unchanged detector can notice such attacks, also at night and in bad weather. It is work in progress. This repository holds what is ready to use.
 
-Physical attacks such as altered signs, stickers, shadows, reflected or projected light, and manipulations that unfold over video frames can make a camera-based detector miss, mislabel or invent objects. This project asks whether cheap, explainable consistency checks placed around an unchanged detector can flag such attacks, including at night and in poor visibility, without slowing the vehicle's perception.
+**Website:** [ilkimaydar.github.io/phdthesisproject](https://ilkimaydar.github.io/phdthesisproject/) · **Mirror:** [Hugging Face Space](https://huggingface.co/spaces/ilkimaydar/phdthesisproject)
 
-**Status: work in progress. The repository holds the literature catalogs, a coded mapping study of light-based attacks on camera perception (`exp/P2_map`) and a perception-level simulator with its result tables (`exp/P2_sim`, `exp/P2_model/safety.py`). All simulation results are simulated under stated assumptions with a placeholder guard of assumed quality; no experiment on real images or vehicles has been run. Nothing here is peer reviewed.**
+## What you can use today
 
-## Live
+|  | What you get | Open |
+|---|---|---|
+| **Literature map** | 685 papers. Search by topic, year, role and open access | [Search it](https://ilkimaydar.github.io/phdthesisproject/literature.html) · [`catalog/`](catalog/) |
+| **Mapping study** | 142 coded records on light-based attacks and defences for camera perception, agreement statistics and the analysis script | [`exp/P2_map/`](exp/P2_map/) |
+| **Simulators** | Perception-level closed-loop simulator (no images) with a restrict-only supervisor, baselines and result tables | [`P2_sim/`](exp/P2_sim/) · [`P2_sim3/`](exp/P2_sim3/) · [`P2_sim4/`](exp/P2_sim4/) |
 
-- Website: [ilkimaydar.github.io/phdthesisproject](https://ilkimaydar.github.io/phdthesisproject/) (GitHub Pages, deployed from `main` by `.github/workflows/pages.yml`).
-- Hugging Face Space (static mirror of the same site): [huggingface.co/spaces/ilkimaydar/phdthesisproject](https://huggingface.co/spaces/ilkimaydar/phdthesisproject).
+## Numbers at a glance
 
-## Contents
+| Papers | Verified records | Topics | Coded in the mapping study |
+|---|---|---|---|
+| 685 | 679 | 21 | 142 |
+
+Counted from the files in this repository on 2026-12-31. "Verified" means that title, first author and year match a Crossref or arXiv record. It does not mean that the summary was checked by a person.
+
+## How a paper gets into the catalog
+
+```mermaid
+flowchart LR
+    A[Search by topic] --> B[Candidate paper]
+    B --> C[Look up DOI in Crossref<br>or ID in the arXiv API]
+    C --> D{Title, first author<br>and year match?}
+    D -- yes --> E[Verified row]
+    D -- no --> F[Marked as not verified,<br>fix or check by hand]
+    E --> G[Catalog CSV and site]
+    F --> G
+```
+
+## How a study is done here
+
+```mermaid
+flowchart LR
+    I[Idea] --> N[Novelty attack:<br>search for work that<br>already did it]
+    N -- already done --> I
+    N -- still open --> P[Pilot on<br>open data]
+    P --> F[Frozen<br>analysis plan]
+    F --> C[Closed test data,<br>used once]
+    C --> A[Independent<br>audits]
+    A --> R[Code and results<br>released with the paper]
+```
+
+## Quick start
+
+Python 3.10 or newer. Standard library only.
+
+```bash
+git clone https://github.com/ilkimaydar/phdthesisproject.git
+cd phdthesisproject
+python scripts/build_site.py site        # rebuild the website from the catalogs
+python exp/P2_map/analyze.py exp/P2_map/coding_final.jsonl --agreement exp/P2_map/agreement.json   # recompute the mapping study
+python scripts/rows_check.py LIT_A1      # re-check one catalog against its verification ledger
+```
+
+## Status
+
+Experiments on real recordings are under way; code and results are released together with each paper.
+
+What is published here today comes from a literature study and from a simulator that runs under stated assumptions. None of it is a result from a real vehicle, and nothing here is peer reviewed.
+
+## Repository layout
 
 | Path | What it is |
 |---|---|
-| `site/` | The website: overview, research design, searchable literature map, about page. Static HTML, CSS and JavaScript, light mode, no external scripts |
-| `catalog/` | Literature catalogs, one CSV per search task. Schema and verification states in `catalog/README.md` |
-| `notes/` | Notes per search task: problem map, solution map, closest prior work, gaps, problem cards. Written with AI assistance, not audited |
-| `work/` | Provenance: staging rows, verification ledgers (raw Crossref and arXiv answers with timestamps), query logs, and `work/OA_RESOLVE/oa_manifest.csv` with open-access PDF locations |
-| `scripts/` | `lit_verify.py` (metadata checks with a ledger), `rows_check.py` (schema and verification check, CSV builder), `oa_resolve.py` (open-access locations from OpenAlex and arXiv), `build_site.py` (builds `site/`), `make_oa_notebook.py`, `plog.py`. This repository is exported from a private working folder by a script that copies an allow list of files and runs a leak scan before every commit |
-| `exp/P2_oa/` | Colab notebook that collects open-access PDFs into the owner's Google Drive (not into this repository) |
-| `exp/P2_nb/` | Colab notebook skeletons for a CPU-first pilot on synthetic frames. Not run |
-| `exp/P2_map/` | The mapping study: codebook, screening pool, coding table of the included records, agreement statistics, adjudication notes, a full-text validity probe of 16 records, and the analysis script with its outputs. Short evidence phrases of at most 12 words from abstracts are kept so that every code can be checked; abstracts and full texts are not stored here, and their copyright stays with the publishers. The coding passes were done by AI models, no human coder took part |
-| `exp/P2_sim3/`, `exp/P2_sim4/` | Extensions of the simulator written after blind reviews of the draft papers: always-slower and obey-the-alarm baselines, an emergency-override feed arm, a grid of alarm-only attackers, a split of the vanished-hazard result by guard outcome, a persistence gate, a higher speed. Each folder has its own plan (hashed before the runs), results, self-check and claim script; not peer reviewed |
-| `exp/P2_sim/`, `exp/P2_model/safety.py` | A perception-level closed-loop simulator (no images, point-mass vehicle), the restrict-only supervisor it drives, restartable sweeps, a self-check, a recomputation of selected claims, and the result tables. Python standard library only. Results are simulated under stated assumptions and are not vehicle results |
+| `catalog/` | Literature catalogs, one CSV per search task; columns and states in [catalog/README.md](catalog/README.md) |
+| `notes/` | Notes per search task: problem map, closest prior work, gaps. Written with AI assistance, not audited |
+| `work/` | Provenance: staging rows, verification ledgers (Crossref and arXiv answers with times), query logs, open-access locations |
+| `exp/` | Mapping study, simulator and supervisor, and Colab notebooks (skeletons under `P2_nb/` are not run) |
+| `scripts/` | Catalog verification, open-access lookup and the site builder |
+| `site/` | The website: static HTML, CSS and a little JavaScript; no external scripts, fonts or trackers |
 
-## How a paper enters the catalog
+This repository is exported from a private working folder by a script that copies an allow list of files and scans them for private data before every commit.
 
-A candidate is looked up by DOI in Crossref or by identifier in the arXiv API. It counts as verified only when the title, first author and year of that record match the catalog row; `scripts/rows_check.py` computes this from the ledger, nobody types it. Summaries are short paraphrases, not copied abstracts. PDFs are never stored in this repository.
+## Cite
 
-## Rebuild the site
-
-```
-python scripts/build_site.py site
-```
-
-Python 3.10 or newer, standard library only.
+Use the "Cite this repository" button on GitHub, or [CITATION.cff](CITATION.cff). If you rely on a paper found through the catalog, cite that paper.
 
 ## Licence
 
-MIT License, chosen by the owner (see `LICENSE`). Paper titles, abstracts and other bibliographic data quoted in the catalogs belong to their publishers and authors.
+MIT License (see [LICENSE](LICENSE)). Paper titles, abstracts and other bibliographic data quoted in the catalogs belong to their publishers and authors. Data sets linked from this repository have their own licences.
 
 ## AI-use disclosure
 
-The literature search, verification scripts, summaries, notebooks, website, the coding passes of the mapping study, the simulator and the analysis scripts were produced with assistance from AI models (Anthropic Claude, run through the OpenCode agent tool) under the direction of the project owner. Catalog rows carry a machine-computed verification state; notes and summaries have not been independently audited by a human.
+The literature search, verification scripts, summaries, notebooks, website, drawings, the coding passes of the mapping study, the simulator, the analysis scripts, the tools and the data guide were produced with assistance from AI models (Anthropic Claude, run through the OpenCode agent tool) under the direction of the project owner. Catalog rows carry a machine-computed verification state; notes and summaries have not been independently audited by a human.
+
+## Contact
+
+Please use [GitHub issues](https://github.com/ilkimaydar/phdthesisproject/issues).
