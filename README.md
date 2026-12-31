@@ -101,4 +101,4 @@ The literature search, verification scripts, summaries, notebooks, website, draw
 
 ## Contact
 
-Please use [GitHub issues](https://github.com/ilkimaydar/phdthesisproject/issues).
+Please use [GitHub issues](https://github.com/ilkimaydar/phdthesisproject/issues). See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report a wrong or missing entry.

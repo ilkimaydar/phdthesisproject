@@ -1,0 +1,33 @@
+name: Wrong or missing paper
+description: A catalog entry is wrong, or a paper that belongs in the literature map is missing.
+title: "Paper: "
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it about?
+      options:
+        - A listed paper is wrong
+        - A paper is missing
+    validations:
+      required: true
+  - type: input
+    id: identifier
+    attributes:
+      label: DOI or arXiv number
+      placeholder: 10.1109/CVPR.2018.00175 or 1707.08945
+    validations:
+      required: true
+  - type: input
+    id: paper
+    attributes:
+      label: Title of the paper
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: What is wrong, or why should it be listed?
+      description: A few sentences in your own words. Please do not paste abstracts or attach PDFs.
+    validations:
+      required: true
