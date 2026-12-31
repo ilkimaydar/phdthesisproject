@@ -14,7 +14,7 @@ concurrency:
 jobs:
   deploy:
     permissions:
-      contents: read # check out the site
+      contents: read # check out the site sources
       pages: write # publish the site
       id-token: write # prove the deployment source to Pages
     environment:
@@ -22,12 +22,75 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (unchanged)
         with:
           persist-credentials: false
-      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6 (A2 resolved: full SHA pin)
         with:
-          path: site
+          python-version: "3.13" # A1 resolved: minor pin matches local interpreter; builder is standard-library only
+          # No cache input: the builder is standard-library only and there is nothing to install.
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0 (unchanged)
+      - name: Rebuild site from committed sources into _site
+        # No --labels: same invocation as .github/workflows/tests.yml and the README quickstart.
+        # load_papers(labels=None) then reads every catalog/P2_*_catalog.csv whose label is in TOPICS.
+        run: python scripts/build_site.py _site
+      - name: Check fresh site and Markdown links
+        # Same invocation as tests.yml. Exit 1 on any finding blocks the deploy below.
+        run: python scripts/check_site.py . _site
+      - name: Publish check (only if the private script is ever committed)
+        # A7 resolved: scripts/publish_check.py is not committed in this repository (private, never
+        # exported), so this step warns visibly and the coordinator local STOP-hits gate still applies.
+        # If the script is ever committed, shallow-checkout behaviour must be verified on that first run.
+        run: |
+          if [ -f scripts/publish_check.py ]; then
+            python scripts/publish_check.py . HEAD
+          else
+            echo "::warning::scripts/publish_check.py is not committed in this repository (private script, never exported); STOP-hits gate not run in CI. The coordinator local gate still applies."
+          fi
+      - name: Fail if committed site/ differs from fresh rebuild
+        # Normalization ignores ONLY the builder build date: the footer date on each HTML page
+        # and the "built" key in data/papers.json. Everything else must match byte for byte, and
+        # the file sets must be identical in both directions. Any difference fails before upload.
+        run: |
+          python - <<'PYEOF'
+          import json, pathlib, re, sys
+          committed = pathlib.Path("site")
+          fresh = pathlib.Path("_site")
+          FOOT = re.compile(r"<footer><div class=\"wrap\"><p>.*?</p><p>Work in progress")
+          def norm(rel, data):
+              if rel.endswith(".html"):
+                  text = FOOT.sub('<footer><div class="wrap"><p>BUILD_DATE</p><p>Work in progress', data.decode("utf-8"))
+                  return text.encode("utf-8")
+              if rel == "data/papers.json":
+                  doc = json.loads(data)
+                  doc["built"] = "BUILD_DATE"
+                  return json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+              return data
+          def tree(base):
+              return {p.relative_to(base).as_posix(): p for p in sorted(base.rglob("*")) if p.is_file()}
+          if not committed.is_dir():
+              print("DRIFT: committed site/ directory is missing from this checkout")
+              sys.exit(1)
+          a, b = tree(committed), tree(fresh)
+          problems = []
+          for rel in sorted(set(a) - set(b)):
+              problems.append("only in committed site/: " + rel)
+          for rel in sorted(set(b) - set(a)):
+              problems.append("only in fresh rebuild _site/: " + rel)
+          for rel in sorted(set(a) & set(b)):
+              if norm(rel, a[rel].read_bytes()) != norm(rel, b[rel].read_bytes()):
+                  problems.append("content differs (build date ignored): " + rel)
+          for line in problems:
+              print("DRIFT: " + line)
+          print("drift check: committed %d files, fresh %d files, %d differences" % (len(a), len(b), len(problems)))
+          if problems:
+              print("Remedy: run python scripts/build_site.py site in the clone, review the diff, commit and push. Nothing was deployed.")
+              sys.exit(1)
+          PYEOF
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1 (unchanged)
+        with:
+          path: _site # A5 resolved: Mode A, deploy the fresh rebuild; drift gate above blocks mismatches
+          include-hidden-files: true # A6 resolved: ship the builder-written .nojekyll too
       - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1 (unchanged)

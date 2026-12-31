@@ -4,16 +4,77 @@
 @font-face{font-family:"Plex Extended";font-weight:400;font-display:swap;src:url(IBMPlexSans-Regular-Latin2.woff2) format("woff2")}
 @font-face{font-family:"Plex Extended";font-weight:500;font-display:swap;src:url(IBMPlexSans-Medium-Latin2.woff2) format("woff2")}
 @font-face{font-family:"Plex Extended";font-weight:600;font-display:swap;src:url(IBMPlexSans-SemiBold-Latin2.woff2) format("woff2")}
-:root{--ink:#14171c;--soft:#59616b;--line:#dfe2e6;--field:#a9b0b9;--link:#0b4a8f;--label:13rem;--side:9.5rem}
+:root{
+  --bg:#ffffff;
+  --ink:#14171c;
+  --soft:#59616b;
+  --link:#0b4a8f;
+  --line:#dfe2e6;
+  --field:#767f8a;
+  --field-strong:var(--field);
+  --surface-code:#f5f6f7;
+  --text-caption:.9rem;
+  --text-small:.94rem;
+  --text-nav:.94rem;
+  --text-input:1rem;
+  --text-body:1.0625rem;
+  --text-lead:1.19rem;
+  --text-lead-mobile:1.1rem;
+  --text-display:clamp(2rem,4.6vw,2.9rem);
+  --text-code:.86rem;
+  --font-sans:"Plex","Plex Extended",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  --leading-body:1.6;
+  --leading-lead:1.56;
+  --leading-small:1.55;
+  --leading-heading:1.5;
+  --leading-row:1.45;
+  --leading-display:1.12;
+  --tracking-display:-.021em;
+  --space-0:0;
+  --space-1:.25rem;
+  --space-2:0.5rem;
+  --space-3:.75rem;
+  --space-4:1rem;
+  --space-5:1.5rem;
+  --space-6:2rem;
+  --space-7:2.5rem;
+  --space-8:3rem;
+  --space-9:3.5rem;
+  --space-10:4rem;
+  --space-11:4.5rem;
+  --space-row:1.15rem;
+  --space-mobile-band:2.75rem;
+  --gutter-mobile:1.25rem;
+  --indent-list:1.35rem;
+  --skip-pad:.4rem .8rem;
+  --wrap-max:68rem;
+  --measure-body:41rem;
+  --measure-lead:39rem;
+  --label:13rem;
+  --side:9.5rem;
+  --fact-col:5.5rem;
+  --bp-stack:52rem;
+  --bp-log:34rem;
+  --border-strong:1px solid var(--ink);
+  --border-hairline:1px solid var(--line);
+  --border-field:1px solid var(--field-strong);
+  --radius-field:2px;
+  --focus-width:2px;
+  --focus-offset:3px;
+  --focus-color:var(--link);
+  --scroll-margin:1rem;
+}
 *{box-sizing:border-box}
 html{color-scheme:light;-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font:400 1.0625rem/1.6 "Plex","Plex Extended",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-kerning:normal}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Plex","Plex Extended",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-kerning:normal}
 .wrap{max-width:68rem;margin:0 auto;padding:0 2rem}
 a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.2em}
 a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+:focus-visible{outline:var(--focus-width) solid var(--focus-color);outline-offset:var(--focus-offset)}
+a,button,summary,[tabindex]{scroll-margin-top:var(--scroll-margin)}
 .skip{position:absolute;left:-9999px}
-.skip:focus{left:1rem;top:1rem;z-index:2;background:#fff;padding:.4rem .8rem}
+.skip:focus{left:1rem;top:1rem;z-index:2;background:var(--bg);padding:.4rem .8rem}
 header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.35rem 2rem;padding-top:1.4rem;padding-bottom:1.4rem}
 header a{color:var(--soft);text-decoration:none}
 header a:hover{color:var(--ink)}
@@ -40,7 +101,7 @@ ol.text li{margin:0 0 .5rem;padding-left:.25rem}
 .row h3{margin:0 0 .2rem;font-size:1.0625rem;line-height:1.45;font-weight:500;text-wrap:pretty}
 .row h3 a{color:var(--ink);text-decoration-color:var(--field)}
 .row h3 a:hover{color:var(--link);text-decoration-color:currentColor;text-decoration-thickness:1px}
-#rows h3 a:not(:hover){text-decoration:none}
+#rows h3 a:not(:hover){text-decoration:underline;text-decoration-color:var(--field)}
 .row p{margin:0 0 .3rem;max-width:41rem}
 .soft,.side{color:var(--soft)}
 .small,.side{font-size:.94rem;line-height:1.55}
@@ -59,7 +120,7 @@ details ul{margin:.4rem 0 0;padding-left:1.2rem}
 form .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.9rem 1.25rem}
 form .grid+.grid{margin-top:.9rem}
 label{display:block;color:var(--soft);font-size:.9rem}
-input,select{display:block;width:100%;height:2.6rem;margin-top:.25rem;padding:0 .6rem;font:inherit;font-size:1rem;color:var(--ink);background-color:#fff;border:1px solid var(--field);border-radius:2px}
+input,select{display:block;width:100%;height:2.6rem;margin-top:.25rem;padding:0 .6rem;font:inherit;font-size:1rem;color:var(--ink);background-color:var(--bg);border:1px solid var(--field);border-radius:2px}
 input:hover,select:hover{border-color:var(--ink)}
 button{padding:0;font:inherit;color:var(--link);background:none;border:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 button:hover{text-decoration-thickness:2px}
@@ -71,9 +132,9 @@ table.numbers{border-collapse:collapse;width:100%;min-width:40rem;font-size:.9re
 .numbers thead th{border-top:0;padding-top:0;color:var(--soft)}
 .numbers th:first-child{padding-left:0;text-align:left}
 .numbers td:last-child,.numbers th:last-child{padding-right:0}
-.numbers a{color:var(--ink);text-decoration:none}
-.numbers a:hover{color:var(--link);text-decoration:underline}
-pre{margin:.55rem 0 0;padding:.75rem .9rem;white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6f7;font-size:.86rem;line-height:1.55}
+.numbers a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--field);text-underline-offset:.2em}
+.numbers a:hover{color:var(--link);text-decoration:underline;text-decoration-color:currentColor}
+pre{margin:.55rem 0 0;padding:.75rem .9rem;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface-code);font-size:.86rem;line-height:1.55}
 code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.95em}
 pre code{font-size:1em}
 [hidden]{display:none!important}
@@ -94,4 +155,45 @@ nav ul{gap:.1rem 1.05rem}
 footer .wrap{display:block}
 }
 @media (max-width:34rem){.log{display:block}.log dd{margin-bottom:.8rem}}
-@media print{header nav,form,button{display:none}.band>h2{position:static}}
+@page{margin:15mm}
+@media print{
+:root{--bg:#ffffff;--ink:#14171c;--soft:#59616b;--link:#0b4a8f;--line:#dfe2e6;--field:#767f8a;--surface-code:#f5f6f7}
+html{color-scheme:light}
+body{background:#fff;color:var(--ink);font-size:11pt;line-height:1.45}
+.wrap{max-width:none;padding:0}
+header .wrap,footer .wrap{padding:0}
+header nav,form,button,.skip{display:none}
+.intro{padding:1.5rem 0 1rem}
+.lead{font-size:12pt}
+.band{padding:.8rem 0 1.2rem}
+.band>h2{position:static}
+h1,h2,h3{break-after:avoid}
+.row,tr,details,pre{break-inside:avoid}
+details:not([open])>:not(summary){display:block}
+.wide{overflow:visible}
+table.numbers{min-width:0;font-size:8pt}
+.numbers th,.numbers td{white-space:normal}
+thead{display:table-header-group}
+a{color:var(--ink);text-decoration:underline}
+a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;overflow-wrap:anywhere}
+.side a[href^="http"]::after{content:none}
+pre{background:#fff;border:1px solid var(--line)}
+}
+/* OWNER GATE -- DARK BLOCK DISABLED. DO NOT ENABLE WITHOUT OWNER.
+   Shipped default stays color-scheme:light. The block below is kept
+   inside this comment only, ready for one later commit.
+   Enabling needs all three, same commit: remove this comment
+   wrapper, change html to color-scheme:light dark, and change the
+   meta color-scheme content to light dark. No toggle.
+   Dark tokens: bg #121417, surface #1a1e24, ink #e8eaed,
+   soft #aeb6c2, link #82b4ff, line #343a42, field #77808d.
+   Redundant surface rules ride with it so a missed token swap
+   cannot leave a white surface in dark (WEB14 section 2).
+   @media (prefers-color-scheme:dark){
+   :root{--bg:#121417;--ink:#e8eaed;--soft:#aeb6c2;--link:#82b4ff;--line:#343a42;--field:#77808d;--surface-code:#1a1e24}
+   body{background:var(--bg)}
+   .skip:focus{background:var(--bg)}
+   input,select{background-color:var(--bg)}
+   pre{background:var(--surface-code)}
+   }
+   END OF DISABLED DARK BLOCK. */
