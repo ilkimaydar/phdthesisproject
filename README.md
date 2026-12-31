@@ -18,12 +18,13 @@ A sticker, a shadow, a reflection or a projected light can make a vehicle's came
 | **Mapping study** | 142 coded records on light-based attacks and defences for camera perception, agreement statistics and the analysis script | [`exp/P2_map/`](exp/P2_map/) |
 | **Simulators** | Perception-level closed-loop simulator (no images) with a restrict-only supervisor, baselines and result tables | [`P2_sim/`](exp/P2_sim/) · [`P2_sim3/`](exp/P2_sim3/) · [`P2_sim4/`](exp/P2_sim4/) |
 | **Tools** | Colab notebooks that carry their code, Word builders, reference formatting, number checks | [`tools/`](tools/) |
+| **Data guide** | 32 public recordings for light, night and camera-attack research, with licence texts as read | [`data-guide/`](data-guide/) · [search](https://ilkimaydar.github.io/phdthesisproject/data.html) |
 
 ## Numbers at a glance
 
-| Papers | Verified records | Topics | Coded in the mapping study | Tools |
-|---|---|---|---|---|
-| 685 | 679 | 21 | 142 | 7 |
+| Papers | Verified records | Topics | Coded in the mapping study | Data sets | Tools |
+|---|---|---|---|---|---|
+| 685 | 679 | 21 | 142 | 32 | 7 |
 
 Counted from the files in this repository on 2026-12-31. "Verified" means that title, first author and year match a Crossref or arXiv record. It does not mean that the summary was checked by a person.
 
@@ -81,6 +82,7 @@ What is published here today comes from a literature study and from a simulator 
 | `exp/` | Mapping study, simulator and supervisor, and Colab notebooks (skeletons under `P2_nb/` are not run) |
 | `scripts/` | Catalog verification, open-access lookup and the site builder |
 | `tools/` | Reusable scripts with tests |
+| `data-guide/` | Data set table, CSV and Markdown |
 | `site/` | The website: static HTML, CSS and a little JavaScript; no external scripts, fonts or trackers |
 
 This repository is exported from a private working folder by a script that copies an allow list of files and scans them for private data before every commit.
