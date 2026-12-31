@@ -1,4 +1,4 @@
-# SIM_PLAN4 - round-2 analyses after the blind review of ICMI paper B (fresh seeds, O2, 22.2 m/s, hold versus caps where they can differ)
+# SIM_PLAN4 - round-2 analyses after a blind review of the paper draft (one venue name removed in this public copy) (fresh seeds, O2, 22.2 m/s, hold versus caps where they can differ)
 
 STATUS: written by agent SIM_4 (the continuation of SIM_3) before any block of this plan was run; internal analysis plan hashed before the runs (sha256 in progress/SIM_3.log); NOT a public registration. Not audited. exp/P2_sim3, exp/P2_sim and exp/P2_model are frozen and read-only; exp/P2_sim4 is a copy of the code of exp/P2_sim3 and works only here (results in exp/P2_sim4/results/s4_<block>/). It extends SIM_PLAN.md and SIM_PLAN3.md (their assumptions stay in force). All results are SIMULATED results under stated assumptions; the guard is a PLACEHOLDER model (default: detection rate 0.8, wrong-family rate 0.1, false-alarm rate 0.05 per benign event, latency 0.2 s, dropout 0.05, 2 background alarms per hour). A definition or parameter below is not changed after results were seen; a bug fix is logged with old and new numbers.
 

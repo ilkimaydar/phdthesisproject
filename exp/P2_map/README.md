@@ -1,6 +1,6 @@
 # exp/P2_map: mapping study of light-based attacks on camera perception, their benign look-alikes, and what defenses report
 
-Material for a conference paper (ICMI 2027, paper 1). Everything here is derived from the project's literature catalog (`catalog/P2_*_catalog.csv`) and from open scholarly records (arXiv API, OpenAlex abstracts, arXiv HTML full texts for a validity probe). Third-party abstracts and full texts are NOT part of this folder: only short evidence phrases (at most 12 words) copied from them are kept, next to the code that was assigned.
+Material for a research paper. Everything here is derived from the project's literature catalog (`catalog/P2_*_catalog.csv`) and from open scholarly records (arXiv API, OpenAlex abstracts, arXiv HTML full texts for a validity probe). Third-party abstracts and full texts are NOT part of this folder: only short evidence phrases (at most 12 words) copied from them are kept, next to the code that was assigned.
 
 ## Pipeline (all steps are scripts in this folder or in scripts/)
 1. `build_candidates.py`: screening pool of 270 merged catalog records (from 747 catalog rows, 666 unique records) -> `pool.tsv`.

@@ -1,4 +1,4 @@
-# SIM_PLAN3 - extension of the perception-level simulator after the blind review of ICMI paper B
+# SIM_PLAN3 - extension of the perception-level simulator after a blind review of the paper draft (one venue name removed in this public copy)
 
 STATUS: written by agent SIM_3 before any new sweep; this is an internal analysis plan, hashed before the runs (the sha256 is in progress/SIM_3.log); it is NOT a public registration. Not audited. Everything below extends SIM_PLAN.md (the old plan; its assumptions stay in force). Results are SIMULATED results under stated assumptions; the guard is a PLACEHOLDER model (TPR 0.8 per episode, FPR 0.05 per benign event, latency 0.2 s, 2 background alarms per hour, ASSUMPTIONS). A definition or parameter below is not changed after results were seen; a bug fix is allowed and is logged with old and new numbers.
 

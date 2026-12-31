@@ -88,7 +88,7 @@ Threats to rank beside them: P2-P1911, P2-P1906, P2-P1917.
 - No benchmark in this family combines physical camera attacks with a second sensor and benign look-alikes at matched false alarms, as far as the records read show.
 
 ## Problem cards
-Ranking criteria: fit to the advisor's red focus (lightweight and explainable; the five cue families), laptop feasibility (10-core CPU, 32 GB RAM, 6 GB laptop GPU), measurability at matched false alarms, novelty margin against the closest verified prior work. Each card is a hypothesis, not a result.
+Ranking criteria: fit to the project focus (lightweight and explainable; the five cue families), laptop feasibility (10-core CPU, 32 GB RAM, 6 GB laptop GPU), measurability at matched false alarms, novelty margin against the closest verified prior work. Each card is a hypothesis, not a result.
 
 ### Card X10-C1 (rank 1) - A consistency residual that the attacker keeps true
 - Problem: a cue residual (contour against box, shadow geometry, local light) flags an attack only if the attack breaks that relation; cross-sensor and context checks have already been evaded by attacks that keep the checked relation true.

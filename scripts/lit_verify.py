@@ -13,7 +13,7 @@ Add --abstract to print the abstract when the record carries one.
 Every record returned is appended as one JSON line to work/LABEL/verify_ledger.jsonl (stamp from the system
 clock). Every search is appended to work/LABEL/query_log.tsv. The catalog builder trusts only the ledger.
 
-Built-in rules (AGENTS.md 3.2 Tier 4, docs/playbook/11_literature.md): one request at a time, a pause after
+Built-in rules: one request at a time, a pause after
 each request, no file downloads, no personal data in URLs or headers. HTTP 404 on a single DOI is the result
 NOT_FOUND. Any other 4xx prints STOP_HOST and exits 3: do not call that host again in this run. A 5xx or a
 network error prints RETRY_LATER and exits 4: move on to other work, do not loop.
@@ -133,7 +133,7 @@ def stop_file(host):
 
 
 def host_stopped(host):
-    """True while a shared stop set after a 4xx or a bot-check answer is in force (AGENTS.md 3.2 Tier 4)."""
+    """True while a shared stop set after a 4xx or a bot-check answer is in force."""
     try:
         until = float(stop_file(host).read_text(encoding="ascii").split()[0])
     except (OSError, ValueError, IndexError):
@@ -340,7 +340,7 @@ def main():
     elif command == "arxiv":
         cmd_arxiv(run, rest, abstract)
     elif command == "dblp":
-        print("DISABLED\tdblp\tdblp.org answered with a bot-check page at kickoff; host stopped (AGENTS.md 3.2 Tier 4)")
+        print("DISABLED\tdblp\tdblp.org answered with a bot-check page at kickoff; host stopped")
         return 3
     elif command == "openalex":
         cmd_openalex(run, rest)
