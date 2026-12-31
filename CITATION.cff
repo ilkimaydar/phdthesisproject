@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it as below."
-title: "PhD thesis research: detecting physical visual attacks on object detection in autonomous vehicles"
+title: "Computer Vision for Autonomous Vehicles: PhD research material"
 type: software
 authors:
   - family-names: Aydar
@@ -8,11 +8,12 @@ authors:
 repository-code: "https://github.com/ilkimaydar/phdthesisproject"
 url: "https://ilkimaydar.github.io/phdthesisproject/"
 license: MIT
-date-released: "2026-12-30"
+date-released: "2026-12-31"
 keywords:
-  - adversarial attacks
+  - computer vision
   - autonomous vehicles
   - object detection
   - camera perception
   - night driving
-  - literature map
+  - adversarial attacks
+  - CARLA simulator

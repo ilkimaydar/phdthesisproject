@@ -5,34 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="light">
-<title>Literature map | Physical visual attacks on vehicle cameras</title>
-<meta name="description" content="685 papers on physical visual attacks on camera perception, searchable.">
+<title>Papers - Computer Vision for Autonomous Vehicles</title>
+<meta name="description" content="685 papers on attacks against vehicle cameras, defences and vision at night, searchable.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="wrap"><a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="28" height="28">Visual attacks on vehicle cameras</a><nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="literature.html" aria-current="page">Literature map</a></li><li><a href="data.html">Data guide</a></li><li><a href="tools.html">Tools</a></li><li><a href="design.html">Research design</a></li><li><a href="about.html">About</a></li></ul></nav></div></header>
+<header><a class="name" href="index.html">Ilkim Aydar</a><nav aria-label="Main"><ul><li><a href="index.html">Research</a></li><li><a href="literature.html" aria-current="page">Papers</a></li><li><a href="data.html">Data</a></li><li><a href="tools.html">Tools</a></li><li><a href="design.html">Plan</a></li><li><a href="about.html">About</a></li></ul></nav></header>
 <main id="main">
-<div class="wrap head"><p class="kicker">Literature map</p><h1>685 papers, searchable</h1><p class="lead">Search and filter the catalog. &quot;Verified&quot; means that title, first author and year match a Crossref or arXiv record. Summaries are short paraphrases written with AI assistance and are not audited: read the paper before you rely on one.</p></div>
-<div class="wrap">
-<form id="filters" class="filters" role="search" aria-label="Filter the papers" hidden>
-<label class="wide">Search title, author, venue or summary<input id="q" type="search" autocomplete="off"></label>
-<label>Topic<select id="topic"><option value="">All topics</option></select></label>
-<label>Role<select id="role"><option value="">All roles</option></select></label>
-<label>Published<select id="since"><option value="">Any year</option><option value="2018">2018 or later</option><option value="2020">2020 or later</option><option value="2022">2022 or later</option><option value="2024">2024 or later</option><option value="2026">2026 or later</option></select></label>
-<label>Record<select id="ver"><option value="">Verified or not</option><option value="yes">Verified</option><option value="no">Not verified</option></select></label>
-<label>Access<select id="oa"><option value="">Any access</option><option value="yes">Open PDF known</option><option value="no">No open PDF known</option></select></label>
-<label>Order<select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="title">Title A to Z</option></select></label>
-<button type="reset">Clear filters</button>
-</form>
-<p id="count" class="count" role="status">Loading the papers...</p>
-<noscript><p class="note">The search needs JavaScript. The same data is in the <a href="https://github.com/ilkimaydar/phdthesisproject/tree/main/catalog">catalog CSV files</a>.</p></noscript>
-<ol id="rows" class="papers" aria-label="Papers"></ol>
-<button id="more" type="button" hidden>Show more papers</button>
+<h1>Papers</h1>
+<p>685 papers on attacks against vehicle cameras, defences and vision at night. For 679 of them, title, first author and year match a Crossref or arXiv record. The summaries are short paraphrases written with AI assistance and are not audited: read the paper before you rely on one.</p>
+<form id="filters" role="search" aria-label="Filter the papers" hidden>
+<label>Search in title, author, venue and summary<input id="q" type="search" autocomplete="off"></label>
+<div class="grid">
+<label>Topic<select id="topic"><option value="">All</option></select></label>
+<label>Kind<select id="role"><option value="">All</option></select></label>
+<label>Year<select id="since"><option value="">All</option><option value="2018">from 2018</option><option value="2020">from 2020</option><option value="2022">from 2022</option><option value="2024">from 2024</option><option value="2026">from 2026</option></select></label>
+<label>Access<select id="oa"><option value="">All</option><option value="yes">open PDF known</option></select></label>
 </div>
+</form>
+<div class="count"><span id="count" role="status">Loading the papers.</span><button id="clear" type="button" hidden>Clear</button></div>
+<noscript><p>The search needs JavaScript. The same data is in the <a href="https://github.com/ilkimaydar/phdthesisproject/tree/main/catalog">catalog files</a>.</p></noscript>
+<ol id="rows" class="items" aria-label="Papers"></ol>
+<button id="more" type="button" hidden>Show more papers</button>
+<h2>Papers by topic and year</h2>
+<p class="soft small">A paper can belong to several topics. The last column of years is incomplete, because the searches ended at different dates.</p>
+<div class="wide" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table class="numbers"><thead><tr><th scope="col">Topic</th><th scope="col">to 2019</th><th scope="col">2020</th><th scope="col">2021</th><th scope="col">2022</th><th scope="col">2023</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">2026+</th><th scope="col">All</th></tr></thead><tbody><tr><th scope="row"><a href="#topic=appearance">Patches, stickers, camouflage</a></th><td>4</td><td>2</td><td>5</td><td>4</td><td>11</td><td>7</td><td>7</td><td>8</td><td>48</td></tr><tr><th scope="row"><a href="#topic=shadows">Shadows</a></th><td>14</td><td></td><td>4</td><td>6</td><td>4</td><td>6</td><td>7</td><td>4</td><td>45</td></tr><tr><th scope="row"><a href="#topic=reflections">Reflections, lasers, infrared</a></th><td>4</td><td>1</td><td>6</td><td>6</td><td>8</td><td>10</td><td>7</td><td>3</td><td>45</td></tr><tr><th scope="row"><a href="#topic=lighting">Projection, exposure, flicker</a></th><td>3</td><td>4</td><td>10</td><td>4</td><td>7</td><td>5</td><td>3</td><td>6</td><td>42</td></tr><tr><th scope="row"><a href="#topic=optic">Light and optic attacks</a></th><td>4</td><td>1</td><td>10</td><td>9</td><td>13</td><td>18</td><td>26</td><td>27</td><td>108</td></tr><tr><th scope="row"><a href="#topic=frames">Changes across frames</a></th><td>5</td><td>4</td><td>2</td><td>6</td><td>6</td><td>8</td><td>9</td><td>5</td><td>45</td></tr><tr><th scope="row"><a href="#topic=phantom">Phantom objects</a></th><td>5</td><td>3</td><td>3</td><td>6</td><td>5</td><td>1</td><td>1</td><td>1</td><td>25</td></tr><tr><th scope="row"><a href="#topic=signs">Traffic-sign priors and defenses</a></th><td>6</td><td>1</td><td>1</td><td>4</td><td>2</td><td>4</td><td></td><td>7</td><td>25</td></tr><tr><th scope="row"><a href="#topic=targets">Lanes, lights, people, vehicles</a></th><td>3</td><td>3</td><td>2</td><td>5</td><td>4</td><td>3</td><td>4</td><td>1</td><td>25</td></tr><tr><th scope="row"><a href="#topic=explain">Explainable detection</a></th><td>2</td><td>2</td><td>2</td><td>2</td><td>4</td><td>7</td><td>3</td><td>3</td><td>25</td></tr><tr><th scope="row"><a href="#topic=light">Lightweight and embedded</a></th><td>2</td><td></td><td>1</td><td>3</td><td>3</td><td>6</td><td>7</td><td></td><td>22</td></tr><tr><th scope="row"><a href="#topic=calib">Calibration and abstention</a></th><td>5</td><td>4</td><td>1</td><td>5</td><td>5</td><td>2</td><td>2</td><td>1</td><td>25</td></tr><tr><th scope="row"><a href="#topic=monitor">Runtime monitoring</a></th><td>3</td><td>3</td><td>5</td><td>4</td><td>6</td><td>3</td><td>1</td><td></td><td>25</td></tr><tr><th scope="row"><a href="#topic=context">Cross-sensor and context</a></th><td>2</td><td></td><td>5</td><td>1</td><td>6</td><td>1</td><td>1</td><td>2</td><td>18</td></tr><tr><th scope="row"><a href="#topic=night">Night and bad weather</a></th><td>3</td><td>2</td><td>3</td><td>3</td><td>4</td><td>3</td><td>2</td><td>4</td><td>24</td></tr><tr><th scope="row"><a href="#topic=evaluation">Evaluation methods</a></th><td>13</td><td>4</td><td>4</td><td>4</td><td>1</td><td></td><td></td><td></td><td>26</td></tr><tr><th scope="row"><a href="#topic=system">System-level impact</a></th><td>8</td><td>6</td><td>1</td><td>4</td><td>4</td><td>2</td><td>1</td><td></td><td>26</td></tr><tr><th scope="row"><a href="#topic=embedded">Vehicle computing and latency</a></th><td>6</td><td>3</td><td>5</td><td>3</td><td>1</td><td>4</td><td>2</td><td>3</td><td>27</td></tr><tr><th scope="row"><a href="#topic=datasets">Datasets and benchmarks</a></th><td>7</td><td>7</td><td>1</td><td>2</td><td>3</td><td></td><td></td><td></td><td>20</td></tr><tr><th scope="row"><a href="#topic=code">Open code and small models</a></th><td>9</td><td>3</td><td>1</td><td>1</td><td>1</td><td>1</td><td></td><td></td><td>16</td></tr><tr><th scope="row"><a href="#topic=surveys">Surveys</a></th><td></td><td></td><td></td><td>1</td><td>4</td><td>3</td><td>11</td><td>6</td><td>25</td></tr><tr><th scope="row"><a href="#topic=ieee">IEEE Xplore pass</a></th><td></td><td>1</td><td>1</td><td>1</td><td>2</td><td>7</td><td>13</td><td>7</td><td>32</td></tr><tr><th scope="row"><a href="#topic=background">Background sources</a></th><td>6</td><td>1</td><td>3</td><td>4</td><td>1</td><td>4</td><td>5</td><td>4</td><td>28</td></tr><tr><th scope="row">All papers, each counted once</th><td>108</td><td>47</td><td>71</td><td>80</td><td>96</td><td>96</td><td>102</td><td>85</td><td>685</td></tr></tbody></table></div>
 </main>
-<footer><div class="wrap">PhD research by Ilkim Aydar, work in progress. Nothing here is peer reviewed. This site sets no cookies and loads nothing from other sites. Built 2026-12-31 from <a href="https://github.com/ilkimaydar/phdthesisproject">the repository</a> (MIT License).</div></footer>
+<footer>Work in progress, not peer reviewed. Last built 31 December 2026 from <a href="https://github.com/ilkimaydar/phdthesisproject">the repository</a> (MIT License). No cookies, no trackers.</footer>
 <script src="assets/literature.js"></script>
 </body>
 </html>
