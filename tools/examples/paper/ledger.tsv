@@ -1,0 +1,6 @@
+token	meaning	source	locator
+120	pictures in the toy check	invented	Table I, row Both
+6	false alarms in the toy check	invented	Table I, row Both
+5.0	false alarm rate in percent	invented	6 of 120
+80;2	day pictures and false alarms	invented	Table I, row Day
+40;4	night pictures and false alarms	invented	Table I, row Night

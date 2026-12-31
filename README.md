@@ -4,7 +4,7 @@
 
 # PhD thesis research: detecting physical visual attacks on object detection in autonomous vehicles
 
-[![Shield](https://github.com/ilkimaydar/phdthesisproject/actions/workflows/shield.yml/badge.svg)](https://github.com/ilkimaydar/phdthesisproject/actions/workflows/shield.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-0072B2)](LICENSE) ![Python 3.10 or newer, standard library](https://img.shields.io/badge/python-3.10%2B_stdlib_only-555555)
+[![Tests](https://github.com/ilkimaydar/phdthesisproject/actions/workflows/tests.yml/badge.svg)](https://github.com/ilkimaydar/phdthesisproject/actions/workflows/tests.yml) [![Shield](https://github.com/ilkimaydar/phdthesisproject/actions/workflows/shield.yml/badge.svg)](https://github.com/ilkimaydar/phdthesisproject/actions/workflows/shield.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-0072B2)](LICENSE) ![Python 3.10 or newer, standard library](https://img.shields.io/badge/python-3.10%2B_stdlib_only-555555)
 
 A sticker, a shadow, a reflection or a projected light can make a vehicle's camera miss a sign, read it wrongly, or see something that is not there. This PhD research by Ilkim Aydar asks whether cheap, explainable checks around an unchanged detector can notice such attacks, also at night and in bad weather. It is work in progress. This repository holds what is ready to use.
 
@@ -17,12 +17,13 @@ A sticker, a shadow, a reflection or a projected light can make a vehicle's came
 | **Literature map** | 685 papers. Search by topic, year, role and open access | [Search it](https://ilkimaydar.github.io/phdthesisproject/literature.html) · [`catalog/`](catalog/) |
 | **Mapping study** | 142 coded records on light-based attacks and defences for camera perception, agreement statistics and the analysis script | [`exp/P2_map/`](exp/P2_map/) |
 | **Simulators** | Perception-level closed-loop simulator (no images) with a restrict-only supervisor, baselines and result tables | [`P2_sim/`](exp/P2_sim/) · [`P2_sim3/`](exp/P2_sim3/) · [`P2_sim4/`](exp/P2_sim4/) |
+| **Tools** | Colab notebooks that carry their code, Word builders, reference formatting, number checks | [`tools/`](tools/) |
 
 ## Numbers at a glance
 
-| Papers | Verified records | Topics | Coded in the mapping study |
-|---|---|---|---|
-| 685 | 679 | 21 | 142 |
+| Papers | Verified records | Topics | Coded in the mapping study | Tools |
+|---|---|---|---|---|
+| 685 | 679 | 21 | 142 | 7 |
 
 Counted from the files in this repository on 2026-12-31. "Verified" means that title, first author and year match a Crossref or arXiv record. It does not mean that the summary was checked by a person.
 
@@ -61,7 +62,7 @@ git clone https://github.com/ilkimaydar/phdthesisproject.git
 cd phdthesisproject
 python scripts/build_site.py site        # rebuild the website from the catalogs
 python exp/P2_map/analyze.py exp/P2_map/coding_final.jsonl --agreement exp/P2_map/agreement.json   # recompute the mapping study
-python scripts/rows_check.py LIT_A1      # re-check one catalog against its verification ledger
+python -m unittest discover -s tools/tests   # test the tools
 ```
 
 ## Status
@@ -79,6 +80,7 @@ What is published here today comes from a literature study and from a simulator 
 | `work/` | Provenance: staging rows, verification ledgers (Crossref and arXiv answers with times), query logs, open-access locations |
 | `exp/` | Mapping study, simulator and supervisor, and Colab notebooks (skeletons under `P2_nb/` are not run) |
 | `scripts/` | Catalog verification, open-access lookup and the site builder |
+| `tools/` | Reusable scripts with tests |
 | `site/` | The website: static HTML, CSS and a little JavaScript; no external scripts, fonts or trackers |
 
 This repository is exported from a private working folder by a script that copies an allow list of files and scans them for private data before every commit.
