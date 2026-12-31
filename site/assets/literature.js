@@ -1,6 +1,6 @@
 (function(){
   'use strict';
-  var STEP=30;
+  var STEP=40;
   var papers=[],topics={},shown=STEP,current=[];
   var ids=['q','topic','role','since','oa'];
   var $=function(id){return document.getElementById(id);};
@@ -8,32 +8,37 @@
   function web(u){return /^https?:\/\//i.test(u||'')?u:'';}
   function verified(p){return p.verification==='VERIFIED'||p.verification==='ARXIV_API_VERIFIED';}
   function item(p){
-    var links=[],where=[p.first_author,p.venue,p.year].filter(Boolean).map(esc).join(', ');
+    var links=[];
     if(p.doi)links.push(['https://doi.org/'+p.doi,'DOI']);
     if(p.arxiv)links.push(['https://arxiv.org/abs/'+p.arxiv,'arXiv']);
-    if(web(p.oa_pdf))links.push([p.oa_pdf,'open PDF']);
-    if(!links.length&&web(p.url))links.push([p.url,'page']);
-    var facts=p.topics.map(function(t){return topics[t]||t;});
+    if(web(p.oa_pdf))links.push([p.oa_pdf,'PDF']);
+    if(!links.length&&web(p.url))links.push([p.url,'Page']);
+    var facts=p.topics.filter(function(t){return t!=='ieee'&&t!=='background';}).map(function(t){return topics[t]||t;});
     facts.push(String(p.role).toLowerCase());
     if(p.peer_review==='preprint')facts.push('preprint');
     if(!verified(p))facts.push('record not verified');
-    return '<li class="item"><h3>'+(links.length?'<a href="'+esc(links[0][0])+'" rel="noopener">'+esc(p.title)+'</a>':esc(p.title))+'</h3>'+
-      '<p class="soft small">'+where+'</p>'+
+    return '<li class="row"><div><h3>'+(links.length?'<a href="'+esc(links[0][0])+'" rel="noopener">'+esc(p.title)+'</a>':esc(p.title))+'</h3>'+
+      '<p class="soft small">'+[p.first_author,p.venue].filter(Boolean).map(esc).join(', ')+'</p>'+
       (p.key_idea?'<p class="small">'+esc(p.key_idea)+'</p>':'')+
-      '<p class="soft small">'+facts.map(esc).join('; ')+(links.length>1?'. '+links.map(function(l){return '<a href="'+esc(l[0])+'" rel="noopener" aria-label="'+esc(l[1]+': '+p.title)+'">'+l[1]+'</a>';}).join(', '):'')+'</p></li>';
+      '<p class="soft small">'+facts.map(esc).join('; ')+'</p></div>'+
+      '<div class="side">'+links.map(function(l){return '<a href="'+esc(l[0])+'" rel="noopener" aria-label="'+esc(l[1]+': '+p.title)+'">'+l[1]+'</a>';}).join(' ')+'</div></li>';
   }
   function state(){var s={};ids.forEach(function(id){s[id]=$(id).value;});return s;}
   function draw(){
-    $('rows').innerHTML=current.slice(0,shown).map(item).join('');
-    $('count').textContent=current.length+' of '+papers.length+' papers';
+    var html='',year=null;
+    current.slice(0,shown).forEach(function(p){
+      if(p.year!==year){html+=(year===null?'':'</ol></section>')+'<section class="band"><h2>'+esc(p.year||'No year')+'</h2><ol class="items">';year=p.year;}
+      html+=item(p);
+    });
+    $('rows').innerHTML=html+(year===null?'':'</ol></section>');
+    $('count').textContent=(current.length===papers.length?'':current.length+' of ')+papers.length+' papers';
     $('more').hidden=current.length<=shown;
   }
   function apply(keepHash){
     var s=state(),q=s.q.trim().toLowerCase();
     current=papers.filter(function(p){
       return (!s.topic||p.topics.indexOf(s.topic)>=0)&&(!s.role||p.role===s.role)&&
-        (!s.since||(+p.year||0)>=+s.since)&&
-        (!s.oa||(s.oa==='yes')===!!p.oa_pdf)&&
+        (!s.since||(+p.year||0)>=+s.since)&&(!s.oa||!!p.oa_pdf)&&
         (!q||(p.title+' '+p.first_author+' '+p.venue+' '+p.key_idea+' '+p.method).toLowerCase().indexOf(q)>=0);
     });
     shown=STEP;draw();
@@ -72,10 +77,10 @@
     $('clear').addEventListener('click',function(){form.reset();apply(false);$('q').focus();});
     $('more').addEventListener('click',function(){
       var first=shown;shown+=STEP*2;draw();
-      var next=$('rows').children[first];
+      var next=$('rows').querySelectorAll('.row')[first];
       if(next){next.setAttribute('tabindex','-1');next.focus({preventScroll:true});}
     });
-    window.addEventListener('hashchange',function(){fromHash();$('count').scrollIntoView();});
+    window.addEventListener('hashchange',function(){fromHash();$('find').scrollIntoView();});
     form.hidden=false;fromHash();
   }).catch(function(){$('count').textContent='The paper list could not be loaded. The catalog files are in the repository.';});
 })();

@@ -5,7 +5,7 @@ Usage: python scripts/build_site.py <output_dir> [--labels LIT_A1,LIT_A2,...]
 
 Reads catalog/, work/OA_RESOLVE/, exp/P2_map/coding_final.tsv, data-guide/datasets.csv and tools/. Writes the HTML
 pages, assets/, data/ and .nojekyll. Every number on the pages is counted here from those files. A page for the data
-guide or the tools is written only when the folder exists. No external fonts, scripts or trackers. Light design only.
+guide or the tools is written only when the folder exists. Fonts come from site-assets/; nothing is loaded from other sites. Light design only.
 Standard library only.
 """
 import csv
@@ -42,7 +42,7 @@ TOPICS = {
     "LIT_X13": ("monitor", "Runtime monitoring of perception"),
     "LIT_X14": ("targets", "Lanes, traffic lights, pedestrians, vehicles"),
     "DECK_SRC": ("background", "Background sources"),
-    "LIT_IEEE": ("ieee", "IEEE Xplore search pass"),
+    "LIT_IEEE": ("ieee", "Found in IEEE Xplore"),
     "EMBED_1": ("embedded", "Vehicle computing platforms and latency budgets"),
     "LIT_OPT": ("optic", "Light and optic attacks"),
     "LIT_OPT2": ("optic", "Light and optic attacks"),
@@ -65,7 +65,7 @@ FAMILIES = [
     ("Conditions, evaluation, systems", [("night", "Night and bad weather"), ("evaluation", "Evaluation methods"),
                                          ("system", "System-level impact"), ("embedded", "Vehicle computing and latency")]),
     ("Resources", [("datasets", "Datasets and benchmarks"), ("code", "Open code and small models"), ("surveys", "Surveys")]),
-    ("Other search passes", [("ieee", "IEEE Xplore pass"), ("background", "Background sources")]),
+    ("Other search passes", [("ieee", "Found in IEEE Xplore"), ("background", "Background sources")]),
 ]
 
 CLOSEST = {
@@ -187,7 +187,7 @@ TOOLS = [
 ]
 
 NEWS = [  # (ISO date, text, folder that must exist for the line to be true)
-    ("2026-12-31", "Simulation in CARLA added to the plan. New, simpler site.", ""),
+    ("2026-12-31", "Simulation in CARLA added to the plan. New design of this site.", ""),
     ("2026-12-30", "Guide to public data sets for light and night driving. Reusable tools with tests.", "data-guide"),
     ("2026-12-10", "Mapping study of attacks with light: coding tables and analysis script.", ""),
     ("2026-11-28", "48 peer-reviewed papers on attacks with light, defences and harmless look-alikes.", ""),
@@ -308,82 +308,113 @@ def year_table(papers, this_year):
 
 
 # ---------------------------------------------------------------- style and scripts
-ICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#1b1b1b"/><circle cx="16" cy="16" r="5" fill="#fff"/></svg>
+ICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#14171c"/><circle cx="16" cy="16" r="5" fill="#fff"/></svg>
 """
 
 CSS = """
-:root{--text:#1b1b1b;--soft:#5c5c5c;--line:#e3e3e3;--field:#bdbdbd;--link:#0a4f9e}
+@font-face{font-family:"Plex";font-weight:400;font-display:swap;src:url(IBMPlexSans-Regular-Latin1.woff2) format("woff2")}
+@font-face{font-family:"Plex";font-weight:500;font-display:swap;src:url(IBMPlexSans-Medium-Latin1.woff2) format("woff2")}
+@font-face{font-family:"Plex";font-weight:600;font-display:swap;src:url(IBMPlexSans-SemiBold-Latin1.woff2) format("woff2")}
+@font-face{font-family:"Plex Extended";font-weight:400;font-display:swap;src:url(IBMPlexSans-Regular-Latin2.woff2) format("woff2")}
+@font-face{font-family:"Plex Extended";font-weight:500;font-display:swap;src:url(IBMPlexSans-Medium-Latin2.woff2) format("woff2")}
+@font-face{font-family:"Plex Extended";font-weight:600;font-display:swap;src:url(IBMPlexSans-SemiBold-Latin2.woff2) format("woff2")}
+:root{--ink:#14171c;--soft:#59616b;--line:#dfe2e6;--field:#a9b0b9;--link:#0b4a8f;--label:13rem;--side:9.5rem}
 *{box-sizing:border-box}
 html{color-scheme:light;-webkit-text-size-adjust:100%}
-body{margin:0 auto;max-width:47rem;padding:0 1.5rem;background:#fff;color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.18em}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.0625rem/1.6 "Plex","Plex Extended",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-kerning:normal}
+.wrap{max-width:68rem;margin:0 auto;padding:0 2rem}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.2em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--link);outline-offset:3px}
 .skip{position:absolute;left:-9999px}
-.skip:focus{left:1rem;top:1rem;background:#fff;padding:.4rem .8rem}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.4rem 2rem;padding:1.75rem 0 0;font-size:.94rem}
+.skip:focus{left:1rem;top:1rem;z-index:2;background:#fff;padding:.4rem .8rem}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.35rem 2rem;padding-top:1.4rem;padding-bottom:1.4rem}
 header a{color:var(--soft);text-decoration:none}
-header a:hover{color:var(--text);text-decoration:underline}
-header .name{color:var(--text);font-weight:600}
-nav ul{display:flex;flex-wrap:wrap;gap:.3rem 1.25rem;list-style:none;margin:0;padding:0}
-nav a[aria-current]{color:var(--text);text-decoration:underline;text-decoration-thickness:1px}
-main{display:block;padding-top:3.25rem;min-height:70vh}
-h1{font-size:clamp(1.6rem,5vw,2.05rem);line-height:1.22;font-weight:600;letter-spacing:-.012em;margin:0 0 1rem;text-wrap:balance}
-h2{font-size:1.15rem;line-height:1.35;font-weight:600;margin:3.25rem 0 .9rem}
-h3{font-size:1rem;line-height:1.45;font-weight:600;margin:0 0 .15rem}
-p{margin:0 0 1rem;max-width:42rem;text-wrap:pretty}
-ul,ol{padding-left:1.2rem;margin:0 0 1rem;max-width:42rem}
-li{margin:.25rem 0}
-.soft{color:var(--soft)}
-.small{font-size:.9rem;line-height:1.55}
-dl.rows{display:grid;grid-template-columns:12.5rem minmax(0,1fr);margin:0;border-bottom:1px solid var(--line)}
-dl.rows dt,dl.rows dd{margin:0;padding:.75rem 0;border-top:1px solid var(--line)}
-dl.rows dt{padding-right:1.5rem;font-weight:500}
-dl.log{grid-template-columns:8.5rem minmax(0,1fr)}
-dl.log dt{font-weight:400;color:var(--soft);font-variant-numeric:tabular-nums}
-.item{border-top:1px solid var(--line);padding:1.15rem 0}
-.item p{margin:0 0 .35rem}
-.item h3 a{color:var(--text);text-decoration:none}
-.item h3 a:hover{color:var(--link);text-decoration:underline}
-.items{list-style:none;margin:0;padding:0;max-width:none}
-.items li{margin:0}
-dl.facts{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.2rem 1rem;margin:.5rem 0 0;font-size:.9rem;line-height:1.5}
+header a:hover{color:var(--ink)}
+header .name{color:var(--ink);font-weight:600}
+nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1.6rem;list-style:none;margin:0;padding:0;font-size:.97rem}
+nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.45em}
+main{display:block;min-height:70vh}
+.intro{padding:4.5rem 0 4rem}
+h1{margin:0;max-width:17em;font-size:clamp(2rem,4.6vw,2.9rem);line-height:1.12;font-weight:500;letter-spacing:-.021em;text-wrap:balance}
+.lead{margin:1.5rem 0 0;max-width:39rem;font-size:1.19rem;line-height:1.56;text-wrap:pretty}
+.band{display:grid;grid-template-columns:var(--label) minmax(0,1fr);column-gap:2rem;border-top:1px solid var(--ink);padding:1.15rem 0 4rem}
+.band>h2{position:sticky;top:1.15rem;align-self:start;margin:0;font-size:1.0625rem;line-height:1.5;font-weight:600}
+#find>h2{position:static}
+.band>.body{min-width:0}
+.body>p,.body>ol.text{max-width:41rem}
+p{margin:0 0 1rem;text-wrap:pretty}
+.body>:last-child{margin-bottom:0}
+ol.text{margin:0 0 1rem;padding-left:1.35rem}
+ol.text li{margin:0 0 .5rem;padding-left:.25rem}
+.row{display:grid;grid-template-columns:minmax(0,1fr) var(--side);column-gap:2rem;padding:1.15rem 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0;padding-top:0}
+.row:last-child{padding-bottom:0}
+.row.full{grid-template-columns:minmax(0,1fr)}
+.row h3{margin:0 0 .2rem;font-size:1.0625rem;line-height:1.45;font-weight:500;text-wrap:pretty}
+.row h3 a{color:var(--ink);text-decoration-color:var(--field)}
+.row h3 a:hover{color:var(--link);text-decoration-color:currentColor;text-decoration-thickness:1px}
+#rows h3 a:not(:hover){text-decoration:none}
+.row p{margin:0 0 .3rem;max-width:41rem}
+.soft,.side{color:var(--soft)}
+.small,.side{font-size:.94rem;line-height:1.55}
+.side a{margin-right:.8rem;white-space:nowrap}
+.items{list-style:none;margin:0;padding:0}
+.log{display:grid;grid-template-columns:var(--side) minmax(0,1fr);gap:.55rem 2rem;margin:0}
+.log dt{color:var(--soft);font-variant-numeric:tabular-nums}
+.log dd{margin:0}
+dl.facts{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.2rem 1rem;margin:.55rem 0 0;font-size:.94rem;line-height:1.5}
 dl.facts dt{color:var(--soft)}
 dl.facts dd{margin:0;overflow-wrap:anywhere}
-details{margin:.5rem 0 0;font-size:.9rem}
-summary{cursor:pointer;color:var(--soft)}
-summary:hover{color:var(--text)}
-form{margin:1.75rem 0 1rem}
-form .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.75rem 1rem;margin-top:.9rem}
-label{display:block;font-size:.85rem;color:var(--soft)}
-input,select{display:block;width:100%;margin-top:.2rem;padding:.5rem .55rem;font:inherit;font-size:1rem;color:var(--text);background:#fff;border:1px solid var(--field);border-radius:3px}
-button{font:inherit;font-size:.94rem;color:var(--link);background:none;border:0;padding:.4rem 0;cursor:pointer;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
-.count{display:flex;gap:1.25rem;align-items:baseline;min-height:2.4rem;color:var(--soft);font-size:.94rem}
-.wide{overflow-x:auto;margin:1rem 0}
-table.numbers{border-collapse:collapse;width:100%;min-width:42rem;font-size:.85rem;font-variant-numeric:tabular-nums}
-.numbers th,.numbers td{padding:.35rem .4rem;border-top:1px solid var(--line);text-align:right;font-weight:400;white-space:nowrap}
-.numbers thead th{border-top:0;color:var(--soft)}
-.numbers th:first-child{text-align:left;padding-left:0}
-pre{margin:.5rem 0 .4rem;padding:.7rem .85rem;overflow-x:auto;background:#f6f6f6;font-size:.84rem;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.94em}
+details{margin:.55rem 0 0;font-size:.94rem}
+summary{color:var(--soft);cursor:pointer}
+summary:hover{color:var(--ink)}
+details ul{margin:.4rem 0 0;padding-left:1.2rem}
+form .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.9rem 1.25rem}
+form .grid+.grid{margin-top:.9rem}
+label{display:block;color:var(--soft);font-size:.9rem}
+input,select{display:block;width:100%;height:2.6rem;margin-top:.25rem;padding:0 .6rem;font:inherit;font-size:1rem;color:var(--ink);background-color:#fff;border:1px solid var(--field);border-radius:2px}
+input:hover,select:hover{border-color:var(--ink)}
+button{padding:0;font:inherit;color:var(--link);background:none;border:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+button:hover{text-decoration-thickness:2px}
+.count{display:flex;gap:1.4rem;margin:1.15rem 0 0;color:var(--soft)}
+#rows .band:not(:last-child){padding-bottom:2.5rem}
+.wide{overflow-x:auto}
+table.numbers{border-collapse:collapse;width:100%;min-width:40rem;font-size:.9rem;font-variant-numeric:tabular-nums}
+.numbers th,.numbers td{padding:.4rem .4rem;border-top:1px solid var(--line);text-align:right;font-weight:400;white-space:nowrap}
+.numbers thead th{border-top:0;padding-top:0;color:var(--soft)}
+.numbers th:first-child{padding-left:0;text-align:left}
+.numbers td:last-child,.numbers th:last-child{padding-right:0}
+.numbers a{color:var(--ink);text-decoration:none}
+.numbers a:hover{color:var(--link);text-decoration:underline}
+pre{margin:.55rem 0 0;padding:.75rem .9rem;white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6f7;font-size:.86rem;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.95em}
+pre code{font-size:1em}
 [hidden]{display:none!important}
-footer{margin-top:5rem;padding:1.25rem 0 3rem;border-top:1px solid var(--line);color:var(--soft);font-size:.88rem}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:.92rem}
+footer .wrap{display:grid;grid-template-columns:var(--label) minmax(0,1fr);column-gap:2rem;padding-top:1.4rem;padding-bottom:3.5rem}
+footer p{margin:0;max-width:41rem}
 footer a{color:inherit}
-@media (max-width:36rem){
-body{padding:0 1.15rem;font-size:16.5px}
-nav ul{gap:.1rem 1rem}
-main{padding-top:2.5rem}
-dl.rows,dl.log{grid-template-columns:1fr}
-dl.rows dt{padding:.75rem 0 0}
-dl.rows dd{border-top:0;padding:.1rem 0 .75rem}
+@media (max-width:52rem){
+.wrap{padding:0 1.25rem}
+header .wrap{padding-top:1.1rem;padding-bottom:1.1rem}
+nav ul{gap:.1rem 1.05rem}
+.intro{padding:2.75rem 0 2.75rem}
+.lead{font-size:1.1rem}
+.band{display:block;padding:1rem 0 2.75rem}
+.band>h2{position:static;margin-bottom:.9rem}
+.row{display:block}
+.side{margin-top:.15rem}
+footer .wrap{display:block}
 }
-@media print{nav,form,button{display:none}}
+@media (max-width:34rem){.log{display:block}.log dd{margin-bottom:.8rem}}
+@media print{header nav,form,button{display:none}.band>h2{position:static}}
 """
 
 LITERATURE_JS = r"""
 (function(){
   'use strict';
-  var STEP=30;
+  var STEP=40;
   var papers=[],topics={},shown=STEP,current=[];
   var ids=['q','topic','role','since','oa'];
   var $=function(id){return document.getElementById(id);};
@@ -391,32 +422,37 @@ LITERATURE_JS = r"""
   function web(u){return /^https?:\/\//i.test(u||'')?u:'';}
   function verified(p){return p.verification==='VERIFIED'||p.verification==='ARXIV_API_VERIFIED';}
   function item(p){
-    var links=[],where=[p.first_author,p.venue,p.year].filter(Boolean).map(esc).join(', ');
+    var links=[];
     if(p.doi)links.push(['https://doi.org/'+p.doi,'DOI']);
     if(p.arxiv)links.push(['https://arxiv.org/abs/'+p.arxiv,'arXiv']);
-    if(web(p.oa_pdf))links.push([p.oa_pdf,'open PDF']);
-    if(!links.length&&web(p.url))links.push([p.url,'page']);
-    var facts=p.topics.map(function(t){return topics[t]||t;});
+    if(web(p.oa_pdf))links.push([p.oa_pdf,'PDF']);
+    if(!links.length&&web(p.url))links.push([p.url,'Page']);
+    var facts=p.topics.filter(function(t){return t!=='ieee'&&t!=='background';}).map(function(t){return topics[t]||t;});
     facts.push(String(p.role).toLowerCase());
     if(p.peer_review==='preprint')facts.push('preprint');
     if(!verified(p))facts.push('record not verified');
-    return '<li class="item"><h3>'+(links.length?'<a href="'+esc(links[0][0])+'" rel="noopener">'+esc(p.title)+'</a>':esc(p.title))+'</h3>'+
-      '<p class="soft small">'+where+'</p>'+
+    return '<li class="row"><div><h3>'+(links.length?'<a href="'+esc(links[0][0])+'" rel="noopener">'+esc(p.title)+'</a>':esc(p.title))+'</h3>'+
+      '<p class="soft small">'+[p.first_author,p.venue].filter(Boolean).map(esc).join(', ')+'</p>'+
       (p.key_idea?'<p class="small">'+esc(p.key_idea)+'</p>':'')+
-      '<p class="soft small">'+facts.map(esc).join('; ')+(links.length>1?'. '+links.map(function(l){return '<a href="'+esc(l[0])+'" rel="noopener" aria-label="'+esc(l[1]+': '+p.title)+'">'+l[1]+'</a>';}).join(', '):'')+'</p></li>';
+      '<p class="soft small">'+facts.map(esc).join('; ')+'</p></div>'+
+      '<div class="side">'+links.map(function(l){return '<a href="'+esc(l[0])+'" rel="noopener" aria-label="'+esc(l[1]+': '+p.title)+'">'+l[1]+'</a>';}).join(' ')+'</div></li>';
   }
   function state(){var s={};ids.forEach(function(id){s[id]=$(id).value;});return s;}
   function draw(){
-    $('rows').innerHTML=current.slice(0,shown).map(item).join('');
-    $('count').textContent=current.length+' of '+papers.length+' papers';
+    var html='',year=null;
+    current.slice(0,shown).forEach(function(p){
+      if(p.year!==year){html+=(year===null?'':'</ol></section>')+'<section class="band"><h2>'+esc(p.year||'No year')+'</h2><ol class="items">';year=p.year;}
+      html+=item(p);
+    });
+    $('rows').innerHTML=html+(year===null?'':'</ol></section>');
+    $('count').textContent=(current.length===papers.length?'':current.length+' of ')+papers.length+' papers';
     $('more').hidden=current.length<=shown;
   }
   function apply(keepHash){
     var s=state(),q=s.q.trim().toLowerCase();
     current=papers.filter(function(p){
       return (!s.topic||p.topics.indexOf(s.topic)>=0)&&(!s.role||p.role===s.role)&&
-        (!s.since||(+p.year||0)>=+s.since)&&
-        (!s.oa||(s.oa==='yes')===!!p.oa_pdf)&&
+        (!s.since||(+p.year||0)>=+s.since)&&(!s.oa||!!p.oa_pdf)&&
         (!q||(p.title+' '+p.first_author+' '+p.venue+' '+p.key_idea+' '+p.method).toLowerCase().indexOf(q)>=0);
     });
     shown=STEP;draw();
@@ -455,10 +491,10 @@ LITERATURE_JS = r"""
     $('clear').addEventListener('click',function(){form.reset();apply(false);$('q').focus();});
     $('more').addEventListener('click',function(){
       var first=shown;shown+=STEP*2;draw();
-      var next=$('rows').children[first];
+      var next=$('rows').querySelectorAll('.row')[first];
       if(next){next.setAttribute('tabindex','-1');next.focus({preventScroll:true});}
     });
-    window.addEventListener('hashchange',function(){fromHash();$('count').scrollIntoView();});
+    window.addEventListener('hashchange',function(){fromHash();$('find').scrollIntoView();});
     form.hidden=false;fromHash();
   }).catch(function(){$('count').textContent='The paper list could not be loaded. The catalog files are in the repository.';});
 })();
@@ -468,7 +504,7 @@ DATA_JS = r"""
 (function(){
   'use strict';
   var form=document.getElementById('filters'),q=document.getElementById('q'),group=document.getElementById('group'),clear=document.getElementById('clear');
-  var items=Array.prototype.slice.call(document.querySelectorAll('article.item'));
+  var items=Array.prototype.slice.call(document.querySelectorAll('article.row'));
   var sections=Array.prototype.slice.call(document.querySelectorAll('section[data-group]'));
   function apply(){
     var words=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean),n=0;
@@ -477,8 +513,8 @@ DATA_JS = r"""
       var ok=words.every(function(w){return text.indexOf(w)>=0;})&&(!group.value||c.closest('section').getAttribute('data-group')===group.value);
       c.hidden=!ok;if(ok)n++;
     });
-    sections.forEach(function(s){s.hidden=!s.querySelector('article.item:not([hidden])');});
-    document.getElementById('count').textContent=n+' of '+items.length+' data sets';
+    sections.forEach(function(s){s.hidden=!s.querySelector('article.row:not([hidden])');});
+    document.getElementById('count').textContent=(n===items.length?'':n+' of ')+items.length+' data sets';
     clear.hidden=!q.value&&!group.value;
   }
   form.addEventListener('input',apply);
@@ -507,14 +543,14 @@ def page(nav, active, title, description, body, built, script=""):
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><a class="name" href="index.html">Ilkim Aydar</a><nav aria-label="Main"><ul>%s</ul></nav></header>
-<main id="main">
+<header><div class="wrap"><a class="name" href="index.html">Ilkim Aydar</a><nav aria-label="Main"><ul>%s</ul></nav></div></header>
+<main id="main" class="wrap">
 %s
 </main>
-<footer>Work in progress, not peer reviewed. Last built %s from <a href="%s">the repository</a> (MIT License). No cookies, no trackers.</footer>
+<footer><div class="wrap"><p>%s</p><p>Work in progress, not peer reviewed. Built from <a href="%s">the repository</a> under the MIT License. No cookies, no trackers.</p></div></footer>
 %s</body>
 </html>
-""" % (esc(title + " - " + SITE_NAME if active != "index.html" else SITE_NAME + " - Ilkim Aydar"), esc(description), links, body, esc(long_date(built)), REPO,
+""" % (esc(title + " - " + SITE_NAME if active != "index.html" else SITE_NAME + " - Ilkim Aydar"), esc(description), links, body, long_date(built), REPO,
        '<script src="assets/%s"></script>\n' % script if script else "")
 
 
@@ -523,46 +559,48 @@ def long_date(day):
     return "%d %s %d" % (d.day, d.strftime("%B"), d.year)
 
 
-def rows(pairs, kind=""):
-    return '<dl class="rows%s">%s</dl>' % (kind, "".join("<dt>%s</dt><dd>%s</dd>" % pair for pair in pairs))
+def intro(title, *paragraphs):
+    return '<div class="intro"><h1>%s</h1>%s</div>\n' % (esc(title), "".join('<p class="lead">%s</p>' % p for p in paragraphs))
 
 
-def link(href, text):
-    return '<a href="%s">%s</a>' % (href, esc(text))
+def band(name, body, key="", extra=""):
+    return '<section class="band"%s%s><h2>%s</h2><div class="body">%s</div></section>\n' % (' id="%s"' % key if key else "", extra, esc(name), body)
 
 
-def news_rows(root):
-    return rows([('<time datetime="%s">%s</time>' % (day, long_date(day)), esc(text))
-                 for day, text, needs in NEWS if not needs or (root / needs).is_dir()], " log")
+def row(title, text, side="", href=""):
+    name = '<a href="%s">%s</a>' % (href, esc(title)) if href else esc(title)
+    return '<div class="row"><div><h3>%s</h3><p>%s</p></div><div class="side">%s</div></div>' % (name, text, esc(side))
 
 
 def index_page(n, root):
-    work = [("Night driving on real recordings", "Experiments are under way. Code and results are released together with each paper."),
-            ("Simulation in CARLA", "In preparation for 2027: controlled night scenes in a small town, seen by a front camera and a right camera. "
-             "No results yet. " + link("design.html#simulation", "Simulation plan")),
-            ("Attacks with light", "What is known about light that misleads cameras: the paper list and the mapping study below.")]
-    out = [(link("literature.html", "Papers"), "%d papers on attacks against vehicle cameras, defences and vision at night, with search" % n["papers"])]
+    projects = [
+        row("Night driving on real recordings", "How well cameras and vision models read the road after dark, tested on public recordings. "
+            "Code and results are released together with each paper.", "Running"),
+        row("Simulation in CARLA", "Night scenes in a small town in which one thing is changed at a time, seen by a front camera and a right camera.",
+            "In preparation", "design.html#simulation"),
+        row("Attacks with light", "A mapping study of %d coded records on projected light, lasers, reflections and shadows, and on the defences against them."
+            % n["records"], "Published 2026", REPO + "/tree/main/exp/P2_map"),
+        row("When should a car slow down?", "A closed-loop model, without images, of a supervisor that can only make a car more careful when its camera may be deceived.",
+            "Published 2026", REPO + "/tree/main/exp/P2_sim"),
+    ]
+    resources = [row("Papers", "Attacks against vehicle cameras, defences, and vision at night. Search by topic, kind, year and access.",
+                     "%d papers" % n["papers"], "literature.html")]
     if n["datasets"]:
-        out.append((link("data.html", "Data sets"), "%d public recordings with size, labels, licence and access" % n["datasets"]))
-    out.append((link(REPO + "/tree/main/exp/P2_map", "Mapping study"), "%d coded records on attacks with light, agreement statistics, analysis script" % n["records"]))
-    out.append((link(REPO + "/tree/main/exp/P2_sim", "Supervisor model"), "A closed-loop model without images: when should a vehicle slow down because its camera may be deceived"))
+        resources.append(row("Data sets", "Public recordings of night driving, glare, traffic signs and light attacks, with labels, licence and access.",
+                             "%d data sets" % n["datasets"], "data.html"))
     if n["tools"]:
-        out.append((link("tools.html", "Tools"), "%d scripts for notebooks, papers, references and number checks, with tests" % n["tools"]))
-    return """<h1>%s</h1>
-<p>%s</p>
-<h2>Current work</h2>
-%s
-<h2>Published here</h2>
-%s
-<h2>Updates</h2>
-%s""" % (esc(SITE_NAME), esc(QUESTION), rows(work), rows(out), news_rows(root))
+        resources.append(row("Tools", "Scripts for notebooks, Word papers, references and number checks, with tests.", "%d scripts" % n["tools"], "tools.html"))
+    news = "".join('<dt><time datetime="%s">%s</time></dt><dd>%s</dd>' % (day, long_date(day), esc(text))
+                   for day, text, needs in NEWS if not needs or (root / needs).is_dir())
+    return (intro(SITE_NAME, esc(QUESTION)) + band("Projects", "".join(projects), "projects") + band("Resources", "".join(resources), "resources")
+            + band("News", '<dl class="log">%s</dl>' % news, "news")
+            + band("Contact", '<p>Questions and corrections are welcome as <a href="%s/issues">GitHub issues</a>. Code and data tables are in <a href="%s">the repository</a>.</p>'
+                   % (REPO, REPO), "contact"))
 
 
 def literature_page(n, table):
-    return """<h1>Papers</h1>
-<p>%d papers on attacks against vehicle cameras, defences and vision at night. For %d of them, title, first author and year match a Crossref or arXiv record. The summaries are short paraphrases written with AI assistance and are not audited: read the paper before you rely on one.</p>
-<form id="filters" role="search" aria-label="Filter the papers" hidden>
-<label>Search in title, author, venue and summary<input id="q" type="search" autocomplete="off"></label>
+    form = """<form id="filters" role="search" aria-label="Filter the papers" hidden>
+<div class="grid"><label>Title, author, venue or summary<input id="q" type="search" autocomplete="off"></label></div>
 <div class="grid">
 <label>Topic<select id="topic"><option value="">All</option></select></label>
 <label>Kind<select id="role"><option value="">All</option></select></label>
@@ -571,12 +609,13 @@ def literature_page(n, table):
 </div>
 </form>
 <div class="count"><span id="count" role="status">Loading the papers.</span><button id="clear" type="button" hidden>Clear</button></div>
-<noscript><p>The search needs JavaScript. The same data is in the <a href="%s/tree/main/catalog">catalog files</a>.</p></noscript>
-<ol id="rows" class="items" aria-label="Papers"></ol>
-<button id="more" type="button" hidden>Show more papers</button>
-<h2>Papers by topic and year</h2>
-<p class="soft small">A paper can belong to several topics. The last column of years is incomplete, because the searches ended at different dates.</p>
-<div class="wide" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens">%s</div>""" % (n["papers"], n["verified"], REPO, table)
+<noscript><p>The search needs JavaScript. The same data is in the <a href="%s/tree/main/catalog">catalog files</a>.</p></noscript>""" % REPO
+    return (intro("Papers", "%d papers on attacks against vehicle cameras, on defences and on vision at night. For %d of them, title, first author and year match a "
+                  "Crossref or arXiv record. The summaries are short paraphrases written with AI assistance and are not audited: read the paper before you rely on one."
+                  % (n["papers"], n["verified"]))
+            + band("Search", form, "find") + '<div id="rows"></div>\n<div class="band"><h2>More</h2><div class="body"><p><button id="more" type="button" hidden>Show more papers</button></p>'
+            '<p class="soft small">Papers by topic and year. A paper can belong to several topics. The last column of years is incomplete, because the searches ended at different dates.</p>'
+            '<div class="wide" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens">%s</div></div></div>' % table)
 
 
 def sentence(text):
@@ -586,46 +625,53 @@ def sentence(text):
 
 def data_page(data):
     groups = []
-    for row in data:
-        if row["group"] not in groups:
-            groups.append(row["group"])
+    for r in data:
+        if r["group"] not in groups:
+            groups.append(r["group"])
     sections = []
     for i, group in enumerate(groups, 1):
         items = []
-        for row in [r for r in data if r["group"] == group]:
-            name = esc(row["name"])
-            if re.match(r"^https?://", row.get("url", "")):
-                name = '<a href="%s" rel="noopener">%s</a>' % (esc(row["url"]), name)
-            read = "read %s" % long_date(row["licence_read"]) if re.match(r"^\d{4}-\d\d-\d\d$", row.get("licence_read", "")) else "text not read"
-            facts = [("Size", row["size"]), ("Licence", "%s (%s)" % (row["licence"], read)), ("Access", row["access"])]
-            more = [("Labels", row["labels"]), ("Camera", row["camera"]), ("Source", row["source"])]
+        for r in [x for x in data if x["group"] == group]:
+            name = esc(r["name"])
+            if re.match(r"^https?://", r.get("url", "")):
+                name = '<a href="%s" rel="noopener">%s</a>' % (esc(r["url"]), name)
+            read = "read %s" % long_date(r["licence_read"]) if re.match(r"^\d{4}-\d\d-\d\d$", r.get("licence_read", "")) else "text not read"
+            facts = [("Size", r["size"]), ("Licence", "%s (%s)" % (r["licence"], read)), ("Access", r["access"])]
+            more = [("Labels", r["labels"]), ("Camera", r["camera"]), ("Source", r["source"])]
             cells = lambda pairs: "".join("<dt>%s</dt><dd>%s</dd>" % (k, esc(v or "unknown")) for k, v in pairs)
-            items.append('<article class="item" id="%s"><h3>%s</h3><p class="small">%s</p><dl class="facts">%s</dl>'
-                         '<details><summary>Labels, camera, source</summary><dl class="facts">%s</dl></details></article>'
-                         % (esc(row["id"]), name, esc(sentence(row["recorded"])), cells(facts), cells(more)))
-        sections.append('<section data-group="g%d" aria-labelledby="g%d"><h2 id="g%d">%s</h2>%s</section>' % (i, i, i, esc(group), "".join(items)))
+            items.append('<article class="row full" id="%s"><div><h3>%s</h3><p>%s</p><dl class="facts">%s</dl>'
+                         '<details><summary>Labels, camera, source</summary><dl class="facts">%s</dl></details></div></article>'
+                         % (esc(r["id"]), name, esc(sentence(r["recorded"])), cells(facts), cells(more)))
+        sections.append(band(group, "".join(items), "", ' data-group="g%d"' % i))
     options = "".join('<option value="g%d">%s</option>' % (i, esc(g)) for i, g in enumerate(groups, 1))
-    return """<h1>Data sets</h1>
-<p>%d public recordings for research on light, night driving and camera attacks. Read the licence at the source before you use, share or publish anything: the entries here are short notes of what was found on the date shown, not legal advice. "Unknown" means that no statement was found.</p>
-<p><a href="data/datasets.csv" download>Download as CSV</a> or <a href="%s/issues/new/choose">report a correction</a>.</p>
-<form id="filters" role="search" aria-label="Filter the data sets" hidden>
+    form = """<form id="filters" role="search" aria-label="Filter the data sets" hidden>
 <div class="grid">
-<label>Search<input id="q" type="search" autocomplete="off"></label>
+<label>Name, content, licence<input id="q" type="search" autocomplete="off"></label>
 <label>Group<select id="group"><option value="">All</option>%s</select></label>
 </div>
 </form>
-<div class="count"><span id="count" role="status">%d data sets</span><button id="clear" type="button" hidden>Clear</button></div>
-%s""" % (len(data), REPO, options, len(data), "".join(sections))
+<div class="count"><span id="count" role="status">%d data sets</span><button id="clear" type="button" hidden>Clear</button></div>""" % (options, len(data))
+    return (intro("Data sets", '%d public recordings for research on light, night driving and camera attacks. The licence entries are short notes of what was found on the date shown, '
+                  "not legal advice: read the licence at the source before you use, share or publish anything." % len(data))
+            + band("Search", form, "find") + "".join(sections)
+            + band("Table", '<p><a href="data/datasets.csv" download>Download the table as CSV</a> or <a href="%s/issues/new/choose">report a correction</a>. "Unknown" means that no statement was found.</p>' % REPO))
+
+
+TOOL_GROUPS = [("Notebooks", ["bundle_nb.py", "run_nb.py"]), ("Documents", ["md_to_docx.py", "make_conf_paper.py"]),
+               ("Checks", ["make_refs.py", "number_gate.py", "abstract_vs_tables.py"])]
 
 
 def tools_page(files):
-    items = "".join(
-        '<article class="item"><h3><a href="%s/blob/main/tools/%s"><code>%s</code></a></h3><p class="small">%s</p><pre tabindex="0"><code>%s</code></pre></article>'
-        % (REPO, name, esc(name), esc(text), esc(command))
-        for name, title, text, command in TOOLS if name in files)
-    return """<h1>Tools</h1>
-<p>Small scripts from the daily work of this research. Python standard library only; two of them can also use Microsoft Word on Windows. Inputs, outputs and limits are described in <a href="%s/tree/main/tools">the tools folder</a>. Run the tests with <code>python -m unittest discover -s tools/tests</code>.</p>
-%s""" % (REPO, items)
+    about = {name: (text, command) for name, _, text, command in TOOLS}
+    out = []
+    for group, names in TOOL_GROUPS:
+        items = "".join('<article class="row full"><div><h3><a href="%s/blob/main/tools/%s">%s</a></h3><p>%s</p><pre tabindex="0"><code>%s</code></pre></div></article>'
+                        % (REPO, name, esc(name), esc(about[name][0]), esc(about[name][1])) for name in names if name in files)
+        if items:
+            out.append(band(group, items))
+    return (intro("Tools", "Small scripts from the daily work of this research. They need only the Python standard library; two of them can also use Microsoft Word on Windows.")
+            + "".join(out) + band("Use", '<p>Inputs, outputs and limits are described in <a href="%s/tree/main/tools">the tools folder</a>. The tests run with '
+                                  "<code>python -m unittest discover -s tools/tests</code>.</p>" % REPO))
 
 
 def design_page(papers, counts):
@@ -637,36 +683,30 @@ def design_page(papers, counts):
         if closest:
             near = '<details><summary>Close prior work</summary><ul>%s</ul></details>' % "".join(
                 "<li>%s (%s, %s)</li>" % (esc(p["title"]), esc(p["first_author"]), esc(p["year"])) for p in closest)
-        items.append("""<article class="item" id="%s"><h3>%s</h3><p class="small">%s</p>
-<dl class="facts"><dt>Cue</dt><dd>%s</dd><dt>Check</dt><dd>%s</dd><dt>Question</dt><dd>%s</dd><dt>Weakness</dt><dd>%s</dd><dt>Papers</dt><dd><a href="literature.html#topic=%s">%d on this cue</a></dd></dl>%s</article>""" % (
-            d["key"], esc(d["name"]), esc(d["idea"]), esc(d["cue"]), esc(d["check"]), esc(" ".join(d["open"])), esc(d["limit"]), d["key"], counts.get(d["key"], 0), near))
-    return """<h1>Research plan</h1>
-<h2 id="questions">Questions</h2>
-<ol>%s</ol>
-<h2 id="simulation">Simulation in CARLA</h2>
-%s
-<ol>%s</ol>
-<p>State: in preparation. No simulation result exists yet.</p>
-<h2 id="method">How a study is done</h2>
-<ol>%s</ol>
-<h2 id="checks">Five checks around an unchanged detector</h2>
-<p>Each idea leaves the detector as it is, adds one cheap physical cue and turns a disagreement into a decision that can also be "not enough evidence". These are hypotheses. No result on them is reported here.</p>
-%s""" % ("".join("<li>%s</li>" % esc(q) for q in PLAN_QUESTIONS), "".join("<p>%s</p>" % p for p in SIMULATION),
-         "".join("<li>%s</li>" % esc(s) for s in SIMULATION_STEPS), "".join("<li>%s</li>" % esc(s) for s in METHOD), "".join(items))
+        items.append('<article class="row" id="%s"><div><h3>%s</h3><p>%s</p><dl class="facts"><dt>Cue</dt><dd>%s</dd><dt>Check</dt><dd>%s</dd>'
+                     '<dt>Question</dt><dd>%s</dd><dt>Weakness</dt><dd>%s</dd></dl>%s</div><div class="side"><a href="literature.html#topic=%s">%d papers</a></div></article>'
+                     % (d["key"], esc(d["name"]), esc(d["idea"]), esc(d["cue"]), esc(d["check"]), esc(" ".join(d["open"])), esc(d["limit"]), near, d["key"], counts.get(d["key"], 0)))
+    steps = lambda lines: '<ol class="text">%s</ol>' % "".join("<li>%s</li>" % esc(s) for s in lines)
+    return (intro("Research plan", "What this research asks, how a study is done, and what comes next.")
+            + band("Questions", steps(PLAN_QUESTIONS), "questions")
+            + band("Simulation in CARLA", "".join("<p>%s</p>" % p for p in SIMULATION) + steps(SIMULATION_STEPS) + "<p>State: in preparation. No simulation result exists yet.</p>", "simulation")
+            + band("How a study is done", steps(METHOD), "method")
+            + band("Five checks around an unchanged detector", '<div class="row full"><p>Each idea leaves the detector as it is, adds one cheap physical cue and turns a disagreement into a decision that '
+                   'can also be "not enough evidence". These are hypotheses. No result on them is reported here.</p></div>' + "".join(items), "checks"))
 
 
 def about_page():
-    return """<h1>About</h1>
-<p>This is the PhD research of Ilkim Aydar on computer vision for autonomous vehicles. The site shows what is ready to use. Drafts stay private until they are checked.</p>
-<h2 id="status">Status</h2>
-<p>%s What is published today comes from a literature study and from a model that runs under stated assumptions. None of it is a result from a real vehicle, and nothing here is peer reviewed.</p>
-<h2 id="entry">How a paper enters the list</h2>
-<p>Papers are found by searches for one topic at a time, and the queries are logged. Each paper is looked up by DOI in Crossref or by number in arXiv. It counts as verified only when title, first author and year match. Locations of open PDFs come from OpenAlex and arXiv; no PDF is hosted here.</p>
-<h2 id="ai">Use of AI</h2>
-<p>The literature search, verification scripts, summaries, notebooks, website, the coding passes of the mapping study, the supervisor model, the analysis scripts, the tools and the data guide were produced with assistance from AI models (Anthropic Claude, run through the OpenCode agent tool) under the direction of the project owner. Catalog rows carry a machine-computed verification state. Notes and summaries have not been audited by an independent person.</p>
-<h2 id="cite">Licence, citation, contact</h2>
-<p>The repository is under the MIT License. Titles and bibliographic data belong to their publishers and authors. To cite the repository, use <a href="%s/blob/main/CITATION.cff">CITATION.cff</a>. If you rely on a paper found here, cite that paper.</p>
-<p>Questions and corrections are welcome as <a href="%s/issues">GitHub issues</a>.</p>""" % (esc(STATUS), REPO, REPO)
+    return (intro("About", "This is the PhD research of Ilkim Aydar on computer vision for autonomous vehicles. The site shows what is ready to use. Drafts stay private until they are checked.")
+            + band("Status", "<p>%s</p><p>What is published today comes from a literature study and from a model that runs under stated assumptions. None of it is a result from a real vehicle, "
+                   "and nothing here is peer reviewed.</p>" % esc(STATUS), "status")
+            + band("How a paper enters the list", "<p>Papers are found by searches for one topic at a time, and the queries are logged. Each paper is looked up by DOI in Crossref or by number in arXiv. "
+                   "It counts as verified only when title, first author and year match.</p><p>Locations of open PDFs come from OpenAlex and arXiv. No PDF is hosted here.</p>", "entry")
+            + band("Use of AI", "<p>The literature search, verification scripts, summaries, notebooks, website, the coding passes of the mapping study, the supervisor model, the analysis scripts, the tools and "
+                   "the data guide were produced with assistance from AI models (Anthropic Claude, run through the OpenCode agent tool) under the direction of the project owner.</p>"
+                   "<p>Catalog rows carry a machine-computed verification state. Notes and summaries have not been audited by an independent person.</p>", "ai")
+            + band("Licence and citation", '<p>The repository is under the MIT License. Titles and bibliographic data belong to their publishers and authors. To cite the repository, use '
+                   '<a href="%s/blob/main/CITATION.cff">CITATION.cff</a>. If you rely on a paper found here, cite that paper.</p><p>The typeface is IBM Plex Sans, under the SIL Open Font License.</p>' % REPO, "cite")
+            + band("Contact", '<p>Questions and corrections are welcome as <a href="%s/issues">GitHub issues</a>.</p>' % REPO, "contact"))
 
 
 def write(path, text):
@@ -690,6 +730,8 @@ def build(out, labels=None, root=ROOT):
     write(out / "assets" / "style.css", CSS)
     write(out / "assets" / "icon.svg", ICON)
     write(out / "assets" / "literature.js", LITERATURE_JS)
+    for font in sorted((root / "site-assets").glob("*")) if (root / "site-assets").is_dir() else []:
+        (out / "assets" / font.name).write_bytes(font.read_bytes())
     (out / ".nojekyll").write_bytes(b"")
     public = [{k: p[k] for k in ("id", "topics", "title", "first_author", "venue", "year", "role", "relevance", "key_idea",
                                  "method", "peer_review", "verification", "doi", "arxiv", "url", "oa_pdf")} for p in papers]
