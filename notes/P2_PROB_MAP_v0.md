@@ -8,7 +8,7 @@ Status: worker agent PROB_MAP; sources: state/PROJECT_BRIEF.md and state/DECK_DI
 - Measures: recall at a fixed FPR set on separate calibration recordings; FA/h = false alarms per hour of benign driving; time-to-alarm from attack onset; p50/p95 ms per frame with decode; abstain rate. Tests on held-out recordings, split by recording or route (deck rule).
 - Laptop: 10-core CPU, 32 GB RAM, 6 GB GPU; CPU first, GPU only after a measured fit test (deck rule).
 - Licence question for every dataset named: research use and release of attack-injected derivatives; record before download (not read here).
-- B: depends on OWNER_INPUT item 5 (benign-or-abstain branch versus the sentence slide 45 marks dropped).
+- B: depends on an open decision (benign-or-abstain branch versus the sentence slide 45 marks dropped).
 
 ## 1. Deck cards 1-14 -> attack-detection analogue (all 14 mapped; card 3 in part)
 | Deck | Deck problem | Analogue (hypothesis) | Card |
@@ -229,7 +229,7 @@ Scores are this agent's judgment. F (fit to the red focus of slide 45): 3 core o
 
 ## 4. Cross-cutting open points (hypotheses)
 1. False-alarm definition: when a benign shadow or glare makes the detector wrong, an alarm flags a real detector error but is a false attack alarm. Fix one definition before any FA/h number; report both counts.
-2. B cards (P03, P04, P06, P08, P14) rest on the branch OWNER_INPUT item 5 leaves open. If it is dropped, benign look-alikes are still needed as hard negatives for FA/h; only the abstain parts lapse.
+2. B cards (P03, P04, P06, P08, P14) rest on the branch that an open decision leaves open. If it is dropped, benign look-alikes are still needed as hard negatives for FA/h; only the abstain parts lapse.
 3. Every card assumes a frozen sign-capable detector; whether a sign-trained YOLOX-Nano checkpoint exists, and under which licence, is open.
 4. Which named datasets hold video rather than single frames is UNVERIFIED (LISA, GTSRB, ACDC, PVDN in particular).
 5. P20 is a prerequisite of every card that injects attacks; schedule it first regardless of rank.

@@ -1,6 +1,6 @@
 # P2_COORD_leads - leads seen by the coordinator (UNVERIFIED until a catalog row confirms them)
 
-Source of every line: one coordinator websearch run while checking that websearch works (the stamp is in state/PROJECT_STATE.md). Titles as shown by the search result. Nothing here is verified in a primary record yet, and nothing here may be cited. For VERIFY_1 and ASSEMBLE_1.
+Source of every line: one coordinator websearch run while checking that websearch works (the time is in the project's private log). Titles as shown by the search result. Nothing here is verified in a primary record yet, and nothing here may be cited. For VERIFY_1 and ASSEMBLE_1.
 
 | Lead | Where seen | Why it matters |
 |---|---|---|

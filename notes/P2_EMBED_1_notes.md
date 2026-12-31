@@ -115,7 +115,7 @@ Rules for stating the gap to vehicle hardware (no extrapolated numbers):
 2. Report the checker's cost in absolute time and as a ratio to the frozen detector on the same device and boundary; say that the ratio may change on other processors (P2-P2517).
 3. Put published target-hardware measurements in a separate context column with citations, labelled as other models and other boundaries: for example YOLO-family detection at 13 to 23 ms per frame on a Jetson Orin NX (P2-P1409) and a single-stream YOLO pipeline at 83.91 ms mean and 105.15 ms p99 on a Jetson Orin Nano (P2-P2514).
 4. State plainly in the paper: not measured on vehicle hardware; INT8 here is ONNX Runtime quantization on CPU, not calibrated INT8 in a vehicle runtime.
-5. A run on a Jetson-class board is a separate study; buying or borrowing a board is the owner's decision (AGENTS.md 3.2, Ask first).
+5. A run on a Jetson-class board is a separate study; buying or borrowing a board is the owner's decision.
 
 ## Vendor pages and standards (no DOI, or not catalogued)
 | Name | Publisher | What it states, as seen | Status |
