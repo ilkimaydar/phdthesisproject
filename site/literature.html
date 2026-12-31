@@ -3,28 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Literature map | Physical visual attacks on AV perception</title>
-<meta name="description" content="PhD research: lightweight and explainable detection of physical visual adversarial attacks on object detection in autonomous vehicles. Work in progress.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>Literature map | Physical visual attacks on vehicle cameras</title>
+<meta name="description" content="685 papers on physical visual attacks on camera perception, searchable.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header class="site"><div class="wrap"><a class="brand" href="index.html">AV visual-attack detection research</a><nav><a href="index.html">Overview</a><a href="design.html">Research design</a><a href="literature.html" class="on">Literature map</a><a href="about.html">About</a></nav></div></header>
-<main class="wrap">
-
-<section class="hero"><div class="kicker">Literature map</div><h1>Papers collected so far</h1>
-<p class="lead">Search and filter the catalog. A green badge means the bibliographic record was matched automatically against Crossref or the arXiv API. One-line summaries are paraphrases written with AI assistance and are not yet audited: read the paper before relying on one.</p></section>
-<div class="controls">
-<input id="q" type="search" placeholder="Search title, author, venue, summary" aria-label="Search">
-<select id="topic" aria-label="Topic"></select>
-<select id="role" aria-label="Role"></select>
-<select id="ver" aria-label="Verification"><option value="">Any verification</option><option value="verified">Verified record</option><option value="other">Not yet verified</option></select>
-<select id="oa" aria-label="Open access"><option value="">Any access</option><option value="yes">Open PDF known</option><option value="no">No open PDF known</option></select>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="28" height="28">Visual attacks on vehicle cameras</a><nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="literature.html" aria-current="page">Literature map</a></li><li><a href="design.html">Research design</a></li><li><a href="about.html">About</a></li></ul></nav></div></header>
+<main id="main">
+<div class="wrap head"><p class="kicker">Literature map</p><h1>685 papers, searchable</h1><p class="lead">Search and filter the catalog. &quot;Verified&quot; means that title, first author and year match a Crossref or arXiv record. Summaries are short paraphrases written with AI assistance and are not audited: read the paper before you rely on one.</p></div>
+<div class="wrap">
+<form id="filters" class="filters" role="search" aria-label="Filter the papers" hidden>
+<label class="wide">Search title, author, venue or summary<input id="q" type="search" autocomplete="off"></label>
+<label>Topic<select id="topic"><option value="">All topics</option></select></label>
+<label>Role<select id="role"><option value="">All roles</option></select></label>
+<label>Published<select id="since"><option value="">Any year</option><option value="2018">2018 or later</option><option value="2020">2020 or later</option><option value="2022">2022 or later</option><option value="2024">2024 or later</option><option value="2026">2026 or later</option></select></label>
+<label>Record<select id="ver"><option value="">Verified or not</option><option value="yes">Verified</option><option value="no">Not verified</option></select></label>
+<label>Access<select id="oa"><option value="">Any access</option><option value="yes">Open PDF known</option><option value="no">No open PDF known</option></select></label>
+<label>Order<select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="title">Title A to Z</option></select></label>
+<button type="reset">Clear filters</button>
+</form>
+<p id="count" class="count" role="status">Loading the papers...</p>
+<noscript><p class="note">The search needs JavaScript. The same data is in the <a href="https://github.com/ilkimaydar/phdthesisproject/tree/main/catalog">catalog CSV files</a>.</p></noscript>
+<ol id="rows" class="papers" aria-label="Papers"></ol>
+<button id="more" type="button" hidden>Show more papers</button>
 </div>
-<p class="muted small"><span id="count">Loading...</span> &middot; data built <span id="built"></span></p>
-<table class="papers"><thead><tr><th data-k="title">Paper</th><th data-k="year">Year</th><th>Links</th></tr></thead><tbody id="rows"></tbody></table>
-<script src="assets/literature.js"></script>
-
 </main>
-<footer><div class="wrap">Work in progress, PhD thesis research. Nothing on this site is peer reviewed or independently audited. Built 2026-12-31 UTC from the repository <a href="https://github.com/ilkimaydar/phdthesisproject">ilkimaydar/phdthesisproject</a>.</div></footer>
+<footer><div class="wrap">PhD research by Ilkim Aydar, work in progress. Nothing here is peer reviewed. This site sets no cookies and loads nothing from other sites. Built 2026-12-31 from <a href="https://github.com/ilkimaydar/phdthesisproject">the repository</a> (MIT License).</div></footer>
+<script src="assets/literature.js"></script>
 </body>
 </html>

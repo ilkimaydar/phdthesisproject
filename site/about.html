@@ -3,32 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About | Physical visual attacks on AV perception</title>
-<meta name="description" content="PhD research: lightweight and explainable detection of physical visual adversarial attacks on object detection in autonomous vehicles. Work in progress.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>About | Physical visual attacks on vehicle cameras</title>
+<meta name="description" content="Who does this research and how the material on this site is made.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header class="site"><div class="wrap"><a class="brand" href="index.html">AV visual-attack detection research</a><nav><a href="index.html">Overview</a><a href="design.html">Research design</a><a href="literature.html">Literature map</a><a href="about.html" class="on">About</a></nav></div></header>
-<main class="wrap">
-
-<section class="hero"><div class="kicker">About</div><h1>How this site is made</h1></section>
-<h2>Status</h2>
-<p>This is a PhD research project in its first phase. The site shows the research question, the research design and a literature map. It contains no experimental results. Drafts and results will appear here only after they exist and have been checked.</p>
-<h2>How papers enter the map</h2>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="28" height="28">Visual attacks on vehicle cameras</a><nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="literature.html">Literature map</a></li><li><a href="design.html">Research design</a></li><li><a href="about.html" aria-current="page">About</a></li></ul></nav></div></header>
+<main id="main">
+<div class="wrap head"><p class="kicker">About</p><h1>Who does this, and how</h1><p class="lead">Ilkim Aydar, PhD research on the security of camera perception in vehicles. This site shows what is ready to use; drafts stay private until they are checked.</p></div>
+<div class="wrap">
+<section class="block" aria-labelledby="status"><h2 id="status">Status</h2>
+<p class="status">Experiments on real recordings are under way; code and results are released together with each paper.</p>
+<p>What is published today comes from a literature study and from a simulator that runs under stated assumptions. None of it is a result from a real vehicle.</p></section>
+<section class="block" aria-labelledby="entry"><h2 id="entry">How papers enter the literature map</h2>
 <ul class="tight">
-<li>Candidate papers are found by topic-specific searches.</li>
-<li>Each paper is looked up by DOI in Crossref or by identifier in the arXiv API. A paper counts as verified only when the title, first author and year of that record match the catalog row. The lookup is logged with its time.</li>
-<li>Summaries are short paraphrases. They are not copied abstracts and they have not yet been audited by an independent reviewer.</li>
-<li>Open-access PDF locations come from OpenAlex and arXiv. PDFs are not hosted on this site; follow the links to the publisher or the preprint server.</li>
-</ul>
-<h2>Use of AI</h2>
-<p>The literature search, the verification scripts, the summaries and this site were produced with assistance from AI models (Anthropic Claude, run through the OpenCode agent tool) under the direction of the project owner. Every catalog entry carries its verification state, and nothing is presented as a finding before an independent check.</p>
-<h2>Licence</h2>
-<p>The repository is under the MIT License, chosen by the owner (LICENSE file in the repository). Paper titles and bibliographic data belong to their publishers and authors.</p>
-<h2>Repository and mirrors</h2>
-<p>Source of this site, the catalogs and the scripts: <a href="https://github.com/ilkimaydar/phdthesisproject">github.com/ilkimaydar/phdthesisproject</a>. Corrections are welcome through GitHub issues. The same site is mirrored as a Hugging Face Space: <a href="https://huggingface.co/spaces/ilkimaydar/phdthesisproject">huggingface.co/spaces/ilkimaydar/phdthesisproject</a>.</p>
-
+<li>Candidate papers are found by searches for one topic at a time; the queries are logged.</li>
+<li>Each paper is looked up by DOI in Crossref or by number in the arXiv API. It counts as verified only when title, first author and year of that record match. The lookup is logged with its time.</li>
+<li>Summaries are short paraphrases, not copied abstracts. No independent person has audited them.</li>
+<li>Open-access PDF locations come from OpenAlex and arXiv. No PDF is hosted here.</li>
+</ul></section>
+<section class="block" aria-labelledby="ai"><h2 id="ai">Use of AI</h2>
+<p>The literature search, verification scripts, summaries, notebooks, website, drawings, the coding passes of the mapping study, the simulator, the analysis scripts, the tools and the data guide were produced with assistance from AI models (Anthropic Claude, run through the OpenCode agent tool) under the direction of the project owner. Catalog rows carry a machine-computed verification state; notes and summaries have not been independently audited by a human.</p></section>
+<section class="block" aria-labelledby="cite"><h2 id="cite">Licence, citation, contact</h2>
+<p>The repository is under the MIT License. Paper titles and bibliographic data belong to their publishers and authors. To cite the repository, use <a href="https://github.com/ilkimaydar/phdthesisproject/blob/main/CITATION.cff">CITATION.cff</a>. If you rely on a paper found here, cite that paper.</p>
+<p>Questions and corrections: <a href="https://github.com/ilkimaydar/phdthesisproject/issues">GitHub issues</a>. The same site is mirrored as a <a href="https://huggingface.co/spaces/ilkimaydar/phdthesisproject">Hugging Face Space</a>.</p></section>
+</div>
 </main>
-<footer><div class="wrap">Work in progress, PhD thesis research. Nothing on this site is peer reviewed or independently audited. Built 2026-12-31 UTC from the repository <a href="https://github.com/ilkimaydar/phdthesisproject">ilkimaydar/phdthesisproject</a>.</div></footer>
+<footer><div class="wrap">PhD research by Ilkim Aydar, work in progress. Nothing here is peer reviewed. This site sets no cookies and loads nothing from other sites. Built 2026-12-31 from <a href="https://github.com/ilkimaydar/phdthesisproject">the repository</a> (MIT License).</div></footer>
 </body>
 </html>

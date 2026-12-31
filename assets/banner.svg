@@ -22,9 +22,8 @@
     <path d="M1124 320 C1074 252 1044 192 1078 162 C1112 134 1184 124 1280 123" fill="none" stroke="#97a5ba" stroke-width="3"/>
     <path d="M922 320 C934 236 978 170 1050 142 C1104 121 1176 118 1280 118" fill="none" stroke="#ffffff" stroke-width="6" stroke-dasharray="22 16"/>
     <ellipse cx="866" cy="158" rx="118" ry="86" fill="url(#glow)"/>
+    <path d="M701 298 C768 204 879 126 995 102 C1078 85 1160 92 1280 96 L1280 100 C1160 96 1079 91 997 109 C882 134 773 212 707 304 Z" fill="#66758c"/>
     <g stroke="#66758c" stroke-linecap="round" fill="none">
-      <path d="M704 300 C770 208 880 130 996 105" stroke-width="7"/>
-      <path d="M996 105 C1078 88 1160 94 1280 98" stroke-width="4"/>
       <path d="M721 278 v32 M755 236 v30 M800 196 v27 M852 160 v24 M912 130 v20 M976 110 v17 M1050 98 v13 M1130 95 v11" stroke-width="4"/>
     </g>
     <path d="M806 193 C822 181 840 169 858 158" fill="none" stroke="#ffb000" stroke-width="7" stroke-linecap="round"/>
