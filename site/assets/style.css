@@ -80,6 +80,7 @@ header a{color:var(--soft);text-decoration:none}
 header a:hover{color:var(--ink)}
 header .name{color:var(--ink);font-weight:600}
 nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1.6rem;list-style:none;margin:0;padding:0;font-size:.97rem}
+nav a{display:inline-flex;align-items:center;min-height:1.5rem;padding-block:.15rem}
 nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.45em}
 main{display:block;min-height:70vh}
 .intro{padding:4.5rem 0 4rem}
@@ -105,7 +106,7 @@ ol.text li{margin:0 0 .5rem;padding-left:.25rem}
 .row p{margin:0 0 .3rem;max-width:41rem}
 .soft,.side{color:var(--soft)}
 .small,.side{font-size:.94rem;line-height:1.55}
-.side a{margin-right:.8rem;white-space:nowrap}
+.side a{margin-right:.8rem;white-space:nowrap;display:inline-flex;align-items:center;min-height:1.5rem;padding-block:.15rem}
 .items{list-style:none;margin:0;padding:0}
 .log{display:grid;grid-template-columns:var(--side) minmax(0,1fr);gap:.55rem 2rem;margin:0}
 .log dt{color:var(--soft);font-variant-numeric:tabular-nums}
@@ -132,7 +133,7 @@ table.numbers{border-collapse:collapse;width:100%;min-width:40rem;font-size:.9re
 .numbers thead th{border-top:0;padding-top:0;color:var(--soft)}
 .numbers th:first-child{padding-left:0;text-align:left}
 .numbers td:last-child,.numbers th:last-child{padding-right:0}
-.numbers a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--field);text-underline-offset:.2em}
+.numbers a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--field);text-underline-offset:.2em;display:inline-flex;align-items:center;min-height:1.5rem;padding-block:.15rem}
 .numbers a:hover{color:var(--link);text-decoration:underline;text-decoration-color:currentColor}
 pre{margin:.55rem 0 0;padding:.75rem .9rem;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface-code);font-size:.86rem;line-height:1.55}
 code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.95em}
@@ -141,7 +142,7 @@ pre code{font-size:1em}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:.92rem}
 footer .wrap{display:grid;grid-template-columns:var(--label) minmax(0,1fr);column-gap:2rem;padding-top:1.4rem;padding-bottom:3.5rem}
 footer p{margin:0;max-width:41rem}
-footer a{color:inherit}
+footer a{color:inherit;display:inline-flex;align-items:center;min-height:1.5rem;padding-block:.15rem}
 @media (max-width:52rem){
 .wrap{padding:0 1.25rem}
 header .wrap{padding-top:1.1rem;padding-bottom:1.1rem}
