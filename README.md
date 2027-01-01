@@ -20,7 +20,7 @@ Self-driving cars rely on cameras, and cameras are least reliable when the light
 | Supervisor model | Closed-loop model without images: when should a vehicle slow down because its camera may be deceived; baselines and result tables | [`P2_sim/`](exp/P2_sim/), [`P2_sim3/`](exp/P2_sim3/), [`P2_sim4/`](exp/P2_sim4/) |
 | Tools | 7 scripts for notebooks, papers, references and number checks, with tests | [`tools/`](tools/) |
 
-Counted from the files on 2026-12-31. A match means that title, first author and year agree with the record; it does not mean that a person checked the summary. Nothing here is peer reviewed, and nothing here is a result from a real vehicle.
+Counted from the files on 2027-01-01. A match means that title, first author and year agree with the record; it does not mean that a person checked the summary. Nothing here is peer reviewed, and nothing here is a result from a real vehicle.
 
 ## Use
 
